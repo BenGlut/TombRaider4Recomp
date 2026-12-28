@@ -33,6 +33,8 @@ known_crc32 = [
 seeds = "seeds/ghidra_funcs.txt"
 out_dir = "generated"
 strict = true
+# S_CDStop: tomb-raider-4.music leaves out the one call that cuts the level's music (mods/plugins/tr4_music.c).
+mod_function_entry_funcs = ["0x00065748"]
 
 [runtime]
 window_title = "Tomb Raider: The Last Revelation Recompiled"

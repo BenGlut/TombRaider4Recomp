@@ -85,3 +85,6 @@ page).
   dispatches 0, underruns 0. The level was not walked to its exit.
 - The ambience that stops: the game's player restarts it when the voice ends, then the guide's routine (level code, 0x801CA348) sees the
   track changed and calls S_CDStop (0x80065748), which cuts it. `tools/run/cdtrace.py`, `tools/run/cdwho.py`. Not compared with a console.
+- Patched: `mods/plugins/tr4_music.c` (package `tomb-raider-4.music`, on by default) leaves out S_CDStop (0x00065748, in
+  `mod_function_entry_funcs`) when level code asks it while the ambience is starting. `tools/run/probe.py` after: 8.1 to 9.8 s of CD sound in
+  each 10 s for a minute after the guide's words (before: 0.0).

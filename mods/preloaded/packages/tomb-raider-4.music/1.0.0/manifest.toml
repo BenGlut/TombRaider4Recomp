@@ -1,0 +1,23 @@
+format_version = 5
+id = "tomb-raider-4.music"
+version = "1.0.0"
+name = "Music after the guide"
+author = "TombRaider4Recomp"
+description = "The level's music goes on after the guide has spoken. Without this, the game stops it until the next loading."
+license = "PolyForm-Noncommercial-1.0.0"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00885"
+
+[[feature]]
+id = "music"
+name = "Music after the guide"
+description = "Off: the music stops after the guide's lines, as the game's code does."
+group = "Quality of Life"
+default_enabled = true
+
+[[plugin]]
+feature = "music"
+id = "tomb-raider-4.music"

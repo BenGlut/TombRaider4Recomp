@@ -1,0 +1,44 @@
+schema = 1
+id = "tomb-raider-the-last-revelation"
+name = "Tomb Raider: The Last Revelation Recompiled"
+original = "Tomb Raider: The Last Revelation"
+year = 1999
+serial = "SLUS-00885"
+region = "USA (NTSC)"
+languages = ["en"]
+summary = "Tomb Raider: The Last Revelation, from your own disc."
+saves = "saves` / `build-release/saves"
+after_build = ["Confirm BIOS and Disc", "PLAY"]
+
+[image]
+cue = 1
+bin = 1
+chd = false
+note = ""
+
+[exe]
+macos = "Tomb_Raider_The_Last_Revelation"
+windows = "Tomb_Raider_The_Last_Revelation.exe"
+linux = "Tomb_Raider_The_Last_Revelation"
+
+[tools]
+macos = ["xcode-select --install", "brew install cmake ninja python"]
+windows = []
+linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
+
+[build]
+time = ""
+memory = ""
+measured_on = ""
+
+[systems]
+macos = "not tested"
+windows = "not tested"
+linux = "not tested"
+
+[[status]]
+area = "The whole game"
+state = "Not tested yet"
+
+[[known_issues]]
+text = "Not built or played yet."

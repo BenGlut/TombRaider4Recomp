@@ -1,0 +1,54 @@
+# Made by psxrecomp's probe_disc.py from the owner's disc (shared/new_port.py). What the study finds is added by hand, with its reason.
+
+[game]
+name = "Tomb Raider: The Last Revelation"
+id = "SLUS-00885"
+players = 1
+exe = "disc/SLUS_008.85"
+disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+load_address = "0x00010000"
+entry_pc = "0x0006F328"
+text_size = "0x00099000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Tomb Raider - The Last Revelation (USA).bin"
+cue_name = "Tomb Raider - The Last Revelation (USA).cue"
+boot_exe = "SLUS_008.85"
+known_boot_sha256 = ["ed6a4c8aec9b2d8a18aab442b7dfc5d97d3c1c7c49d4f34ff4db4c7c0a65eeca"]
+known_sizes = [737709504]
+known_md5 = [
+  "674fdd6bb93ba69da80c9ddd876222a9",
+]
+known_sha1 = [
+  "8d5471b876a83bd35399f7cd88fa724081643ff8",
+]
+known_crc32 = [
+  "9d6b8bd9",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "Tomb Raider: The Last Revelation Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "2a93c9c8e251bcb1340e67060a2298e7fc7f9c9bc2e1fe0b3baeaca5bed11ec3"

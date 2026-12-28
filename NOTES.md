@@ -71,7 +71,9 @@ page).
   position. 0 sound underruns, unknown dispatches 0.
 - 30 minutes in Angkor Wat at normal speed: slowest half minute 59.82 VBlanks a second, 0 underruns, unknown dispatches 0, 222 MB, 37 % of a
   core; Lara got far into the level (pictures looked at). The level was not finished.
-- Open: the soak heard only 105 s of sound in 30 minutes; the sound right after the start and after a load is continuous. Probe:
-  `tools/run/probe.py`.
+- Why the soak heard only 105 s: Angkor Wat's background track (XA file 1, channel 6, from 19:01:39) plays at the start and after a load. The
+  first walk starts the guide's words (channel 7, 25:24:42); at their end the game restarts the track (Setfilter, SetLoc, ReadS) and pauses it one
+  field later, and nothing plays it again (`tools/run/probe.py`, `tools/run/build.sh measure`). Not checked against the console. Declared as a
+  known issue of 0.1.0.
 - A kit keeps no sound capture (no diagnostic rings): the film is taken from the development build.
 

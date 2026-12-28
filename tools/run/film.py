@@ -39,8 +39,7 @@ def play(pictures):
                 if not call('screenshot_hires', path=p).get('ok'): fail('no picture')
     b = call('audio_wav', path=f'{OUT}/one.wav', tap=0, start=-1, count=1)['tap_total']
     return a, b
-to_angkor()
-press('UP', hold=120, after=1500)              # the first walk starts a scene of the guide: the take begins after it
+from_save()                                  # a loaded game: the level's ambience plays all along (from New Game the guide's first words end it)
 r = call('pause')
 if not r.get('ok'): fail(f'{r} (PSX_X_DEBUG_PAUSE=1 is missing)')
 state('save')

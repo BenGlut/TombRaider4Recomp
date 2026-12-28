@@ -6,7 +6,7 @@ year = 1999
 serial = "SLUS-00885"
 region = "USA (NTSC)"
 languages = ["en"]
-summary = "Tomb Raider: The Last Revelation, from your own disc."
+summary = "Lara Croft's 1999 adventure in Egypt, as a native program built from your own disc."
 saves = "saves` / `build-release/saves"
 after_build = ["Confirm BIOS and Disc", "PLAY"]
 
@@ -32,13 +32,44 @@ memory = ""
 measured_on = ""
 
 [systems]
-macos = "first level plays with sound; save and load work"
+macos = "played"
 windows = "not tested"
 linux = "not tested"
 
+[[adds]]
+id = "computer"
+text = "A program of its own, not an emulator, with the music read from your own disc"
+
+[[adds]]
+id = "disc"
+text = "The free OpenBIOS is in the kit: no BIOS file to look for"
+
+[[controls]]
+pad = "D-pad"
+action = "Move and turn"
+
+[[controls]]
+pad = "Cross"
+action = "Action, menu choice"
+
+[[controls]]
+pad = "Select"
+action = "Inventory: save and load"
+
 [[status]]
-area = "The whole game"
-state = "First level, sound, save and load on macOS; the rest is not tested yet"
+area = "The first level, Angkor Wat"
+state = "Works, played by a script on macOS with its music and sound; not played to its end"
+
+[[status]]
+area = "Memory card: a game saved, then loaded after a restart"
+state = "Works, played by a script on macOS"
+
+[[status]]
+area = "The later levels, the European and French discs"
+state = "Not tested yet"
 
 [[known_issues]]
-text = "The later levels are not tested yet."
+text = "Only the first level was played."
+
+[[known_issues]]
+text = "After the guide's first words, the background music of Angkor Wat stops until a saved game is loaded."

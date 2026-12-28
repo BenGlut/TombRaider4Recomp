@@ -2,6 +2,7 @@ Tomb Raider: The Last Revelation Recompiled 0.1.0
 
 The first version, for the American disc (SLUS-00885). It is an early version: the first level, Angkor Wat, was played by a script on macOS,
 with its sound, and a saved game was loaded again after a restart. The later levels are not tested.
+Known: after the guide's first words, the background music of Angkor Wat stops until a saved game is loaded.
 
 1. Open Tomb_Raider_The_Last_Revelation (Tomb_Raider_The_Last_Revelation.exe on Windows).
 2. In the setup window, click "Browse Disc" and choose the .cue file of your own Tomb Raider: The Last Revelation disc, SLUS-00885.

@@ -45,3 +45,21 @@ tools/heavy_lock.sh tombraider4-first tools/run/run.sh build-release tools/run/f
 Films, title, New Game, loading screen, opening cutscene and the first level (Angkor Wat, "Cambodia, 1984") with Lara standing, at
 60.6 VBlanks a second (hidden window: not a published speed figure). Unknown dispatches 0; 16.6 million instructions interpreted in 240 s,
 so no AOT file is needed yet. The title takes CROSS. Not proven yet: sound, moving, save, load.
+
+## Mission 1 (2026-12-28, SKYNET, `tools/run/angkor.sh`, engine 042dc5e4): proven
+
+- Angkor Wat, 30 s standing: 1,097,682 audible SPU frames, 1,284,465 from the CD (XA), 2 underruns in the save run, 0 after the load.
+- Save: SELECT, LEFT (Save), CROSS, first empty slot, "Saved OK"; `BASLUS-00885` is on the card. The first walk forward starts a scene of
+  the guide: wait for its end before the inventory.
+- New start: title, DOWN (Load Game, there once the card holds a save), CROSS, "Angkor Wat - 0days 0:02:39": Lara is back at the walked
+  position (x 5832, z 85976; 5632, 86528 at the start of the level).
+- Unknown dispatches 0 in both runs; 24.9 and 11.2 million instructions interpreted.
+
+## Textures (read on the disc and in video memory, 2026-12-28)
+
+A level block of GAMEWAD.OBJ holds, at its offset 0x7000, a header of words: -0x81, then offsets counted from 0x7000. Word 3 is the start of
+the level's texture block: 512 KB of raw video memory, 1024 bytes a line, the area x 512..1023, y 0..511 (palettes at x 960..1023, y 222 and
+below). Block 3 (Angkor Wat) is identical to video memory on all 512 lines (compared without the palette columns). Word 5 starts a second
+512 KB block, not yet looked at. Still to find: the rectangles the game sends (the names the engine asks for) and the face tables (UV, palette,
+page).
+

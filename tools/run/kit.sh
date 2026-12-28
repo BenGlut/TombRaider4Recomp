@@ -2,7 +2,6 @@
 # kit.sh first <kit.zip> <new folder>     the macOS kit as a new player gets it, by clicks in its windows: unzip, open, "Generate & rebuild",
 #                                         "Confirm BIOS and Disc", PLAY; Angkor Wat, save, quit, open again, PLAY, load (tools/run/angkor.py).
 # kit.sh soak <set up kit folder> [30]    the 30 minutes of a release on that kit: tools/run/soak.py.
-# kit.sh film <set up kit folder> <take>  a take of Angkor Wat at 4x: tools/run/film.py.
 # Taken from Broken Sword's and Spyro's tools/run/kit.sh (correct a fault there too). The disc is given with --disc at the first opening: the system's
 # file window cannot be scripted. Window hidden (SHOW=1: shown). Pictures in logs/kit, which is never emptied by hand: give a new folder each time.
 # Heavy: through the queue (shared/pool.py).
@@ -60,9 +59,5 @@ soak)
   K="$(cd "$2" && pwd)" && own_port || exit 1
   open_kit soak 120 "$(play soak)"
   route soak tools/run/soak.py "${3:-30}"; stop ;;
-film)
-  K="$(cd "$2" && pwd)" && own_port || exit 1
-  KIT_ENV="PSX_X_DEBUG_PAUSE=1 PSX_INTERNAL_RESOLUTION=4x"; open_kit film 120 "$(play film)"
-  route film tools/run/film.py "$3"; stop ;;
 *) sed -n 2,9p "$0"; exit 2 ;;
 esac

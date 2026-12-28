@@ -63,3 +63,15 @@ below). Block 3 (Angkor Wat) is identical to video memory on all 512 lines (comp
 512 KB block, not yet looked at. Still to find: the rectangles the game sends (the names the engine asks for) and the face tables (UV, palette,
 page).
 
+## 0.1.0: the macOS kit, set up as a new player (2026-12-28, SKYNET)
+
+`tools/run/kit.sh first` then `soak`, kit built from ac6d66b4 with `shared/mac_kit.sh` (SHA-256 053c197e...).
+
+- Unzip, open, "Generate & rebuild", Play: the game ran 110 s after the first opening. Save in Angkor Wat, new start, load: at the walked
+  position. 0 sound underruns, unknown dispatches 0.
+- 30 minutes in Angkor Wat at normal speed: slowest half minute 59.82 VBlanks a second, 0 underruns, unknown dispatches 0, 222 MB, 37 % of a
+  core; Lara got far into the level (pictures looked at). The level was not finished.
+- Open: the soak heard only 105 s of sound in 30 minutes; the sound right after the start and after a load is continuous. Probe:
+  `tools/run/probe.py`.
+- A kit keeps no sound capture (no diagnostic rings): the film is taken from the development build.
+

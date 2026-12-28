@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """film.py <folder>: film 30 seconds of Angkor Wat: every second guest picture (the game draws 30 a second; frames/f0000.png and up), the game's sound
-(sound.wav), take.txt. The inputs are SCENE below: a save state is taken, the scene is played picture by picture, the state is loaded again and the
-scene is played at a stretch for the sound. Needs PSX_X_DEBUG_PAUSE=1 and PSX_INTERNAL_RESOLUTION=4x (tools/run/kit.sh film)."""
+(sound.wav), take.txt. Run on the development build (a kit keeps no sound capture):
+IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/film.py <folder>. The inputs are SCENE below: a save state is taken, the scene is played picture by picture, the state is loaded again and the
+scene is played at a stretch for the sound. """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from level import *
@@ -39,6 +40,7 @@ def play(pictures):
     b = call('audio_wav', path=f'{OUT}/one.wav', tap=0, start=-1, count=1)['tap_total']
     return a, b
 to_angkor()
+press('UP', hold=120, after=1500)              # the first walk starts a scene of the guide: the take begins after it
 r = call('pause')
 if not r.get('ok'): fail(f'{r} (PSX_X_DEBUG_PAUSE=1 is missing)')
 state('save')
@@ -49,7 +51,7 @@ r = call('audio_wav', path=f'{OUT}/sound.wav', tap=0, start=str(a), count=str(b 
 if not r.get('ok'): fail(f'no sound: {r}')
 os.remove(f'{OUT}/one.wav')
 miss = call('dispatch_stats').get('miss_total')
-open(f'{OUT}/take.txt', 'w').write(f'''Tomb Raider: The Last Revelation (USA disc, SLUS-00885), the macOS kit set up on this computer: Angkor Wat
+open(f'{OUT}/take.txt', 'w').write(f'''Tomb Raider: The Last Revelation (USA disc, SLUS-00885), the development build of this computer (same code as the kit): Angkor Wat
 pictures: frames/f0000.png to f{total // 2 - 1:04d}.png, {total // 2}, one for each picture of the game (30 a second), internal resolution {os.environ.get('PSX_INTERNAL_RESOLUTION', '4x')}
 sound: sound.wav, 44100 Hz stereo, {b - a} samples, the same inputs played again from the same save state
 how it was played: by a script, not a person, with the pad

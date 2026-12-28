@@ -72,7 +72,7 @@
 |---|---|---|
 | <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Levels** | The first level, Angkor Wat, was played for 30 minutes. Its end was reached by a shortcut of the test (the game's "level finished" value, not a walk to the exit), and the second level loaded and started. The later levels are not tested yet |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the American disc, measured during these 30 minutes |
-| <img src="docs/readme/start.svg" width="24" height="24" alt=""> | **Sound** | The sounds and the music of the disc, no gap. After the guide's first words, the background music of the level stops until a saved game is loaded |
+| <img src="docs/readme/start.svg" width="24" height="24" alt=""> | **Sound** | The sounds and the music of the disc, no gap. After the guide's first words the level goes quiet: the game's own code ends the track there (read in the code; not compared with a console). |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A game saved in Angkor Wat, then loaded after a restart |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Discs** | The American disc only. The European and French discs are planned |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **HD textures** | Planned for version 0.2.0 |
@@ -155,12 +155,6 @@ The game keeps its own button layout. Every key can be changed, and a pad chosen
 launcher's **Controller** page.
 
 ## Troubleshooting
-
-<details>
-<summary><b>The background music stopped in Angkor Wat</b></summary>
-
-Known: it stops after the guide's first words. Save, then load the game, and it plays again.
-</details>
 
 <details>
 <summary><b>The build does not accept my disc</b></summary>

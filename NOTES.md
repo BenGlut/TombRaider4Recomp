@@ -85,3 +85,5 @@ page).
   dispatches 0, underruns 0. The level was not walked to its exit.
 - The ambience that stops: the game's player restarts it when the voice ends, then the guide's routine (level code, 0x801CA348) sees the
   track changed and calls S_CDStop (0x80065748), which cuts it. `tools/run/cdtrace.py`, `tools/run/cdwho.py`. Not compared with a console.
+- Decided the same day: no patch, the port keeps what the game does. A stop-skipping mod was written, measured (8.1 to 9.8 s of CD sound
+  in each 10 s after the guide's words) and removed; it is in the history of the work branch.

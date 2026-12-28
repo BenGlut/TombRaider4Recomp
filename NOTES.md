@@ -5,20 +5,34 @@
 ## Disc
 
 - 1 track, no CD audio.
+- The two other discs of the game (ISO/Europe, SLES-02238; ISO/France, SLES-02239) become further programs of this repository after the American one plays.
 - Track 1: 737,709,504 bytes, MD5 674fdd6bb93ba69da80c9ddd876222a9, SHA-1 8d5471b876a83bd35399f7cd88fa724081643ff8, CRC-32 9d6b8bd9.
 - Serial SLUS-00885, volume SLUS-00885. Program slus_008.85: load 0x00010000, entry 0x0006F328, size 0x99000.
 
-## Code
+## Code (read on the disc, 2026-12-28; nothing run yet)
 
-To be studied: other code files (`tools/study/scan_code.py`), overlays and their load addresses, frame step, pads.
+- The program (0x10000 to 0xA9000, KUSEG) names `\GAMEWAD.OBJ;1`, `\XA%d.XA;1`, `\FMV%d.FMV;1`. The three discs hold the same 32 files: program, SYSTEM.CNF, GAMEWAD.OBJ, SCRIPT.DAT, one language DAT, 14 XA, 13 FMV.
+- `GAMEWAD.OBJ` starts with (offset, size) pairs; 37 of them are level blocks of about 2.2 MB.
+- **More code is in every level block**: a head module at its start, `[u32 image size][u32 reloc bytes][image][reloc words, ending 0xFFFFFFFF]` (USA 0x6BA8 / 0x294; Europe and France 0x6EFC / 0x2B8), and a code wad in its last 0x4A080 bytes (36 modules, records of 5 words). Reloc kinds: ABS32, HI16 with its addend, LO16, J26.
+- One copy of each for all 37 blocks of a disc: 37 distinct modules, 218,536 bytes (USA), 219,576 (Europe), all reloc lists well formed. Head and wad are the same bytes on the European and French discs, other bytes on the American one.
+- Tool: `python3 -I <notes>/shared/study/tr4_modules.py <GAMEWAD.OBJ> [ignored folder]`.
+- To find in a running game: where the game loads these modules (they are relocatable) and whether the addresses repeat. That decides between compiling them ahead and leaving them to the runtime compiler, and the value of `[runtime] overlay_region_floor`.
+- A program at 0x10000 is refused by the AOT `psx_exe` method (seen on Tomb Raider III): the main program is compiled statically.
+- Still to be studied: frame step, pads.
 
-- Overlays known ahead go in `aot/overlays.json` (psxrecomp docs/AOT_SHARDING.md); the build takes it when it is there.
-- When one loads below 0x000A9000, the end of the program, `[runtime] overlay_region_floor` in `game.toml` has to be lowered to its address.
+## Saves and text (read on the disc)
+
+- `US.DAT`, `ENGLISH.DAT`, `FRENCH.DAT` are text XOR 0xA5. Save name prefix in them: `BASLUS-00885`, `BESLES-02238`, `BESLES-02239`. Whether the game adds a suffix: not seen; to be read on the card after a save.
+- `SCRIPT.DAT` lists 38 level names (`DATA\TITLE` ... `DATA\LIBDEM`); the files themselves are inside GAMEWAD.OBJ.
+
+## Music (read on the disc, not heard yet)
+
+- No CD audio track. XA1.XA to XA14.XA: 8 channels each, 37.8 kHz stereo (USA).
 
 ## Commands
 
 Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4479. The disc is read from `ISO/`, which git ignores.
-Start one only if the one before ended with 0.
+Start one only if the one before ended with 0. On the Mac minis (rule C69), generate and build are one job, tag `tr4-build` (queued 2026-12-28, not finished).
 
 ```bash
 tools/heavy_lock.sh tombraider4-gen tools/run/generate.sh

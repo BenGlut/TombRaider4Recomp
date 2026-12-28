@@ -1,6 +1,9 @@
-Tomb Raider: The Last Revelation Recompiled 0.1.0
+Tomb Raider: The Last Revelation Recompiled 0.1.1
 
-The first version, for the American disc (SLUS-00885). It is an early version: the first level, Angkor Wat, was played by a script on macOS,
+**Correction for Linux.** With 0.1.0, "Generate & rebuild" always stopped on Linux because one file name was written in small letters.
+Nothing changes in the game. macOS and Windows do not have this fault: no need to update there.
+
+This is still an early version, for the American disc (SLUS-00885): the first level, Angkor Wat, was played by a script on macOS,
 with its sound, and a saved game was loaded again after a restart. Its end was reached by a shortcut of the test, and the second level loaded and started. The later levels are not tested.
 
 1. Open Tomb_Raider_The_Last_Revelation (Tomb_Raider_The_Last_Revelation.exe on Windows).

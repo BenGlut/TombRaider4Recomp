@@ -14,12 +14,13 @@ free_port() {                       # a compile that the game started can outliv
   busy && { echo "FAILED: port $PORT stays taken"; exit 1; }; return 0
 }
 R=""; K=""; stop() { [ -n "$R" ] && { kill $R 2>/dev/null; wait $R 2>/dev/null; }; [ -n "$K" ] && pkill -f "$K/build-release/Tomb_Raider" 2>/dev/null; R=""; }; trap stop EXIT
+TOOLS="$(dirname "$(command -v cmake)"):$(dirname "$(command -v ninja)"):$(dirname "$("$PY" -c 'import sys; print(sys.executable)')")"   # where a player's Terminal finds them
 HIDE="LNG_TEST_HIDDEN=1 PSX_HIDDEN_WINDOW=1"; [ -n "${SHOW:-}" ] && HIDE=""
 open_kit() {                       # open_kit <name> <seconds to wait> <launcher script> [arguments]: what a player's double click does
   local name="$1" limit="$2" script="$3" t; shift 3; free_port; t=$(date +%s)
   ( cd "$K" && exec env -i HOME="$HOME" USER="$USER" TERM=xterm TMPDIR="${TMPDIR:-/tmp}" PSX_VSYNC=0 $HIDE \
       PSX_DEBUG_SERVER=1 PSX_X_INPUT_INJECT_FULL=1 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy ${KIT_ENV:-} LNG_SCRIPT="$script" \
-      zsh -lc 'exec ./Tomb_Raider_The_Last_Revelation "$@"' kit "$@" ) > "$L/$name.log" 2>&1 & R=$!
+      zsh -lc 'PATH="$1:$PATH"; shift; exec ./Tomb_Raider_The_Last_Revelation "$@"' kit "$TOOLS" "$@" ) > "$L/$name.log" 2>&1 & R=$!
   while [ $(( $(date +%s) - t )) -lt "$limit" ]; do
     sleep 2
     busy && { echo "$name: the game runs $(( $(date +%s) - t )) s after opening"; return 0; }

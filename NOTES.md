@@ -32,7 +32,7 @@
 ## Commands
 
 Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4479. The disc is read from `ISO/`, which git ignores.
-Start one only if the one before ended with 0. On the Mac minis (rule C69), generate and build are one job, tag `tr4-build` (queued 2026-12-28, not finished).
+Start one only if the one before ended with 0. On the Mac minis (rule C69), generate and build are one job, tag `tr4-build` (2026-12-28 on BB8: 4288 functions generated, build done, exit 0; not run yet).
 
 ```bash
 tools/heavy_lock.sh tombraider4-gen tools/run/generate.sh

@@ -64,6 +64,10 @@ def parts(data):
 # level with its own palette under it. As (x, y, w, h) in texels of the first half, then the palette's place in the video memory.
 FIXED = ((256, 0, 256, 65, 592, 65), (256, 68, 256, 56, 576, 124))
 
+# After the pause screen the game sends one page again on its own, the one at (832, 256) of the video memory: the engine then knows its
+# pictures by that page's bytes alone. (half, first texel of the page in the half)
+RESENT = (1, 1280)
+
 def pieces(rest):
     """every rectangle the level's tables name: -> (half, x, y, w, h, place of the palette in the block)"""
     for parse, least in ((face, 8), (sprite, 4)):
@@ -120,23 +124,29 @@ def textures(disc, progress=lambda done, total: None, only=None, report=None):
         if not got: continue
         block, rest = got; new = 0
         halves = [block[:HALF], block[HALF:]]; hashes = ['%016X' % xxh3(h) for h in halves]
+        start = RESENT[1] // 4 * 2; page = b''.join(halves[RESENT[0]][j * 1024 + start:j * 1024 + start + 128] for j in range(256))
+        again = '%016X' % xxh3(page)
         for half, x, y, w, h, p in pieces(rest):
-            key = hashes[half], block[p:p + 32]          # one page as the engine knows it, one palette: the levels may share it
-            if key[0] not in texels: texels[key[0]] = struct.unpack('<%dH' % (HALF // 2), halves[half])
-            rects = named.setdefault(key, set()); new += (x, y, w, h) not in rects; rects.add((x, y, w, h))
+            # one upload as the engine knows it (its bytes and its width in words), one palette: the levels may share them
+            where = [(hashes[half], 512, x)]
+            if half == RESENT[0] and RESENT[1] <= x and x + w <= RESENT[1] + 256: where.append((again, 64, x - RESENT[1]))
+            for upload, wide, left in where:
+                if upload not in texels: texels[upload] = struct.unpack('<%dH' % (wide * 256), halves[half] if wide == 512 else page)
+                rects = named.setdefault((upload, wide, block[p:p + 32]), set())
+                new += (left, y, w, h) not in rects; rects.add((left, y, w, h))
         if report: report(number, new)
-    for (page, palette), rects in named.items():
-        m = texels[page]; pal = struct.unpack('<16H', palette)
+    for (upload, wide, palette), rects in named.items():
+        m = texels[upload]; pal = struct.unpack('<16H', palette)
         for x, y, w, h in outer(rects):
-            index = [m[(y + j) * 512 + (x + k) // 4] >> ((x + k) % 4 * 4) & 15 for j in range(h) for k in range(w)]
+            index = [m[(y + j) * wide + (x + k) // 4] >> ((x + k) % 4 * 4) & 15 for j in range(h) for k in range(w)]
             low, high = min(index), max(index)
             colours = [pal[v] for v in index]      # bit 15 kept: it says see-through, for a see-through face
             if not any(colours): continue
             see = any(c & 0x8000 for c in colours)
             # The engine hashes as many colours as the picture uses, from the palette's start. "STP4": it then takes the picture's
             # alpha as the see-through bit on a see-through face; under "P4" it draws it opaque
-            name = 'texupload-%sP4-%s-%016X-512x256-%d-%d-%dx%d-P%d-%d.png' % (
-                'ST' if see else '', page, xxh3(palette[:2 * (high - low + 1)]), x, y, w, h, low, high)
+            name = 'texupload-%sP4-%s-%016X-%dx256-%d-%d-%dx%d-P%d-%d.png' % (
+                'ST' if see else '', upload, xxh3(palette[:2 * (high - low + 1)]), wide, x, y, w, h, low, high)
             out[name] = w, h, see, colours
     return out
 

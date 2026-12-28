@@ -71,6 +71,9 @@ state = "Not tested yet"
 [[known_issues]]
 text = "Only the first level was played."
 
+[[known_issues]]
+text = "After the guide's first words, the background music of Angkor Wat stops until a saved game is loaded."
+
 # HD textures are planned for 0.2.0.
 [hd]
 method = "none"

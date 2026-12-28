@@ -32,13 +32,13 @@ memory = ""
 measured_on = ""
 
 [systems]
-macos = "not tested"
+macos = "starts, first level reached"
 windows = "not tested"
 linux = "not tested"
 
 [[status]]
 area = "The whole game"
-state = "Not tested yet"
+state = "Title and first level reached on macOS; the rest is not tested yet"
 
 [[known_issues]]
-text = "Not built or played yet."
+text = "Sound, saves and the later levels are not tested yet."

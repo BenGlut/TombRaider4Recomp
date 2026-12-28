@@ -39,3 +39,9 @@ tools/heavy_lock.sh tombraider4-gen tools/run/generate.sh
 tools/heavy_lock.sh tombraider4-build tools/run/build.sh
 tools/heavy_lock.sh tombraider4-first tools/run/run.sh build-release tools/run/first_run.py
 ```
+
+## First run (2026-12-28, BB8, engine 042dc5e4, `tools/run/first_run.py 240 60`)
+
+Films, title, New Game, loading screen, opening cutscene and the first level (Angkor Wat, "Cambodia, 1984") with Lara standing, at
+60.6 VBlanks a second (hidden window: not a published speed figure). Unknown dispatches 0; 16.6 million instructions interpreted in 240 s,
+so no AOT file is needed yet. The title takes CROSS. Not proven yet: sound, moving, save, load.

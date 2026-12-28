@@ -8,13 +8,13 @@
 </p>
 
 <p align="center">
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-the-last-revelation/"><img src="docs/readme/site.svg" width="460" alt="Visit the game page: videos, features and install guide"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-4/"><img src="docs/readme/site.svg" width="460" alt="Visit the game page: videos, features and install guide"></a>
 </p>
 
 <p align="center">
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-the-last-revelation/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-the-last-revelation/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-the-last-revelation/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-4/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-4/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-4/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
   <a href="https://discord.gg/Ad9BwSzctP"><img src="docs/readme/discord.svg" height="44" alt="Join the Discord"></a>
 </p>
 
@@ -31,16 +31,16 @@
 
 <p align="center">
   The guide in your language:
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-the-last-revelation/">English</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/tomb-raider-the-last-revelation/">Français</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/tomb-raider-the-last-revelation/">Deutsch</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/es/games/tomb-raider-the-last-revelation/">Español</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/it/games/tomb-raider-the-last-revelation/">Italiano</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pt/games/tomb-raider-the-last-revelation/">Português</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pl/games/tomb-raider-the-last-revelation/">Polski</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/tomb-raider-the-last-revelation/">Русский</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/tomb-raider-the-last-revelation/">中文</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/tomb-raider-the-last-revelation/">日本語</a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-4/">English</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/tomb-raider-4/">Français</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/tomb-raider-4/">Deutsch</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/es/games/tomb-raider-4/">Español</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/it/games/tomb-raider-4/">Italiano</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pt/games/tomb-raider-4/">Português</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pl/games/tomb-raider-4/">Polski</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/tomb-raider-4/">Русский</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/tomb-raider-4/">中文</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/tomb-raider-4/">日本語</a>
 </p>
 
 > [!IMPORTANT]
@@ -70,7 +70,7 @@
 
 | | | |
 |---|---|---|
-| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Levels** | The first level, Angkor Wat, was played for 30 minutes. It was not played to its end, and the later levels are not tested yet |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Levels** | The first level, Angkor Wat, was played for 30 minutes. Its end was reached by a shortcut of the test (the game's "level finished" value, not a walk to the exit), and the second level loaded and started. The later levels are not tested yet |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the American disc, measured during these 30 minutes |
 | <img src="docs/readme/start.svg" width="24" height="24" alt=""> | **Sound** | The sounds and the music of the disc, no gap. After the guide's first words, the background music of the level stops until a saved game is loaded |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A game saved in Angkor Wat, then loaded after a restart |

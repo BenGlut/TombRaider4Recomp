@@ -77,3 +77,11 @@ page).
   known issue of 0.1.0.
 - A kit keeps no sound capture (no diagnostic rings): the film is taken from the development build.
 
+
+## The end of level 1, and the music after the guide's words (2026-12-28)
+
+- `tools/run/end.py`: at the start of Angkor Wat one byte is written, 0x800A8D7C ("level finished" = next level, 2; current level at
+  0x800A8D04). The game loads "The Race for the Iris" itself: loading screen, cutscene, Lara walked, 8.2 s of 10 s of CD sound, unknown
+  dispatches 0, underruns 0. The level was not walked to its exit.
+- The ambience that stops: the game's player restarts it when the voice ends, then the guide's routine (level code, 0x801CA348) sees the
+  track changed and calls S_CDStop (0x80065748), which cuts it. `tools/run/cdtrace.py`, `tools/run/cdwho.py`. Not compared with a console.

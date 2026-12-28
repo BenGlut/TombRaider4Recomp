@@ -1,5 +1,5 @@
 schema = 1
-id = "tomb-raider-the-last-revelation"
+id = "tomb-raider-4"
 name = "Tomb Raider: The Last Revelation Recompiled"
 original = "Tomb Raider: The Last Revelation"
 year = 1999
@@ -58,7 +58,7 @@ action = "Inventory: save and load"
 
 [[status]]
 area = "The first level, Angkor Wat"
-state = "Works, played by a script on macOS with its music and sound; not played to its end"
+state = "Works, played by a script on macOS; its end reached by a shortcut of the test, and the second level loads and starts"
 
 [[status]]
 area = "Memory card: a game saved, then loaded after a restart"

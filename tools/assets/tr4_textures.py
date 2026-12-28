@@ -103,36 +103,44 @@ def tables(d, parse, least):
                 run = []
         if len(run) >= least: yield from run
 
+def outer(rects):
+    """the rectangles no other one holds. A draw that meets two pictures of the same palette makes the engine put them together again for
+    every polygon (11 pictures a second instead of 60); one that lies inside a single picture takes it as it is"""
+    kept = []
+    for x, y, w, h in sorted(rects, key=lambda r: (-r[2] * r[3], r)):
+        if not any(a <= x and b <= y and x + w <= a + c and y + h <= b + e for a, b, c, e in kept): kept.append((x, y, w, h))
+    return kept
+
 def textures(disc, progress=lambda done, total: None, only=None, report=None):
     """-> {name under which the engine asks for it: (width, height, see-through, 15-bit colours)}; a colour of 0 is a hole.
     only: the numbers of the level files to read (default: all)"""
-    files = [f for f in levels(disc) if only is None or f[0] in only]; out = {}; seen = set()
+    files = [f for f in levels(disc) if only is None or f[0] in only]; named = {}; texels = {}; out = {}
     for i, (number, at, size) in enumerate(files):
         progress(i, len(files)); got = parts(disc.read(WAD, at, size))
         if not got: continue
-        block, rest = got; before = len(out)
+        block, rest = got; new = 0
         halves = [block[:HALF], block[HALF:]]; hashes = ['%016X' % xxh3(h) for h in halves]
-        words = [struct.unpack('<%dH' % (HALF // 2), h) for h in halves]
         for half, x, y, w, h, p in pieces(rest):
-            palette = block[p:p + 32]
-            key = hashes[half], palette, x, y, w, h
-            if key in seen: continue
-            seen.add(key); m = words[half]
+            key = hashes[half], block[p:p + 32]          # one page as the engine knows it, one palette: the levels may share it
+            if key[0] not in texels: texels[key[0]] = struct.unpack('<%dH' % (HALF // 2), halves[half])
+            rects = named.setdefault(key, set()); new += (x, y, w, h) not in rects; rects.add((x, y, w, h))
+        if report: report(number, new)
+    for (page, palette), rects in named.items():
+        m = texels[page]; pal = struct.unpack('<16H', palette)
+        for x, y, w, h in outer(rects):
             index = [m[(y + j) * 512 + (x + k) // 4] >> ((x + k) % 4 * 4) & 15 for j in range(h) for k in range(w)]
             low, high = min(index), max(index)
-            pal = struct.unpack('<16H', palette)
             colours = [pal[v] for v in index]      # bit 15 kept: it says see-through, for a see-through face
             if not any(colours): continue
             see = any(c & 0x8000 for c in colours)
             # The engine hashes as many colours as the picture uses, from the palette's start. "STP4": it then takes the picture's
             # alpha as the see-through bit on a see-through face; under "P4" it draws it opaque
             name = 'texupload-%sP4-%s-%016X-512x256-%d-%d-%dx%d-P%d-%d.png' % (
-                'ST' if see else '', hashes[half], xxh3(palette[:2 * (high - low + 1)]), x, y, w, h, low, high)
+                'ST' if see else '', page, xxh3(palette[:2 * (high - low + 1)]), x, y, w, h, low, high)
             out[name] = w, h, see, colours
-        if report: report(number, len(out) - before)
     return out
 
 if __name__ == '__main__':          # what the disc holds, level by level: tr4_textures.py <disc.cue> [level numbers]
     d = Disc(sys.argv[1])
-    t = textures(d, only=[int(a) for a in sys.argv[2:]] or None, report=lambda *a: print('level file %2d %6d new textures' % a, flush=True))
+    t = textures(d, only=[int(a) for a in sys.argv[2:]] or None, report=lambda *a: print('level file %2d %6d new rectangles' % a, flush=True))
     print(len(t), 'textures in all')

@@ -18,6 +18,7 @@ def card():
     for i in range(2, 5): press('CROSS', hold=8, after=420)
     frames(1200); shot('card-loaded'); say('level', u8(0x800A8D04))
     if u8(0x800A8D04) != 1: fail('the card did not load Angkor Wat')
+    say('dithering', {k: v for k, v in call('dithering').items() if k != 'id'})
 def state(op, slot=1):
     r = call('savestate', op=op, slot=slot)
     if not r.get('ok'): fail(f'savestate {op}: {r}')

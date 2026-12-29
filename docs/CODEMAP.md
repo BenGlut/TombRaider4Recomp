@@ -136,8 +136,8 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
 - `tools/run/update.py`
   - 19: frames(1200); shot('card-loaded'); say('level', u8(0x800A8D04))
   - 20: if u8(0x800A8D04) != 1: fail('the card did not load Angkor Wat')
-  - 46: say(hits, 'places hold the position of the saved state again; level', u8(0x800A8D04))
-  - 47: if not hits or u8(0x800A8D04) != 1: fail('the saved state did not come back')
+  - 47: say(hits, 'places hold the position of the saved state again; level', u8(0x800A8D04))
+  - 48: if not hits or u8(0x800A8D04) != 1: fail('the saved state did not come back')
 - `NOTES.md`
   - 83: - `tools/run/end.py`: at the start of Angkor Wat one byte is written, 0x800A8D7C ("level finished" = next level, 2; current level at
   - 84: 0x800A8D04). The game loads "The Race for the Iris" itself: loading screen, cutscene, Lara walked, 8.2 s of 10 s of CD sound, unknown

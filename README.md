@@ -74,7 +74,7 @@
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the American disc, measured during these 30 minutes |
 | <img src="docs/readme/start.svg" width="24" height="24" alt=""> | **Sound** | The sounds and the music of the disc, no gap. After the guide's first words the level goes quiet: the game's own code ends the track there (read in the code; not compared with a console). |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A game saved in Angkor Wat, then loaded after a restart |
-| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Discs** | The American disc only. The European and French discs are planned |
+| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Discs** | The American disc (SLUS-00885) and the French one (SLES-02239). The other European discs are planned |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **HD textures** | Optional, made on your computer from your own disc: turn on **HD Textures (from your disc)** in the launcher. About 1.2 GB, about three minutes on an Apple M6 |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
@@ -99,7 +99,7 @@ All three are on the **[latest release page](https://github.com/BenGlut/TombRaid
 
 ### 2. Have your disc image ready
 
-You need the **American disc, SLUS-00885**, as a `.cue` file with its `.bin` file. To make an image from your own disc, use
+You need the **American disc, SLUS-00885**, or the **French disc, SLES-02239**, as a `.cue` file with its `.bin` file. To make an image from your own disc, use
 [redumper](https://github.com/superg/redumper) with a CD drive.
 
 ### 3. Install the build tools (once)
@@ -131,7 +131,9 @@ sudo apt install build-essential cmake ninja-build pkg-config python3 zlib1g-dev
 
 ### 4. Start the game and let it build itself
 
-1. In the folder you unzipped, open **`Tomb_Raider_The_Last_Revelation`** (`Tomb_Raider_The_Last_Revelation.exe` on Windows).
+1. In the folder you unzipped, open **`Tomb_Raider_The_Last_Revelation`** for the American disc, or
+   **`Tomb_Raider_The_Last_Revelation_France`** for the French one (with `.exe` at the end on Windows). Use one folder for each disc:
+   if you own both, unzip twice.
 2. If the window asks for the build tools first, click **Check tools**.
 3. Click **Browse Disc** and choose your `.cue` file. Leave the BIOS as it is.
 4. Click **Generate & rebuild…** and wait a few minutes.
@@ -171,7 +173,8 @@ launcher's **Controller** page.
 <details>
 <summary><b>The build does not accept my disc</b></summary>
 
-Only the American disc, SLUS-00885, is supported. Choose the `.cue` file, not the `.bin`, and keep the two files in the same folder, with
+Only the American disc, SLUS-00885 (program `Tomb_Raider_The_Last_Revelation`), and the French disc, SLES-02239 (program
+`Tomb_Raider_The_Last_Revelation_France`), are supported. Choose the `.cue` file, not the `.bin`, and keep the two files in the same folder, with
 their names unchanged.
 </details>
 
@@ -192,8 +195,8 @@ press Enter.
 <details>
 <summary><b>A fine grid of dots in the sky</b></summary>
 
-It is the console's own dithering, seen larger at a high resolution. In the launcher, open **Settings**, then **Display**, and set
-**Dithering** to off.
+It is the console's own dithering, seen larger at a high resolution. It is off by default since 0.3.0. If you turned it on, open
+**Settings** in the launcher, then **Display**, and set **Dithering** to off.
 </details>
 
 <details>

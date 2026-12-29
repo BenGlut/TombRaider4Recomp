@@ -4,8 +4,8 @@ name = "Tomb Raider: The Last Revelation Recompiled"
 original = "Tomb Raider: The Last Revelation"
 year = 1999
 serial = "SLUS-00885"
-region = "USA (NTSC)"
-languages = ["en"]
+region = "USA (NTSC), France (PAL)"
+languages = ["en", "fr"]
 summary = "Lara Croft's 1999 adventure in Egypt, as a native program built from your own disc."
 saves = "saves` / `build-release/saves"
 after_build = ["Confirm BIOS and Disc", "PLAY"]
@@ -14,7 +14,7 @@ after_build = ["Confirm BIOS and Disc", "PLAY"]
 cue = 1
 bin = 1
 chd = false
-note = ""
+note = "USA SLUS-00885 (English): Tomb_Raider_The_Last_Revelation. France SLES-02239 (French): Tomb_Raider_The_Last_Revelation_France. One folder for each disc."
 
 [exe]
 macos = "Tomb_Raider_The_Last_Revelation"
@@ -78,11 +78,15 @@ area = "Memory card: a game saved, then loaded after a restart"
 state = "Works, played by a script on macOS"
 
 [[status]]
+area = "The French disc (SLES-02239)"
+state = "Plays to the start of Angkor Wat in French, saves and loads, HD textures; played by a script on macOS"
+
+[[status]]
 area = "HD textures"
 state = "Made from the disc; seen in the title menu and Angkor Wat on macOS"
 
 [[status]]
-area = "The later levels, the European and French discs"
+area = "The later levels, the other European discs"
 state = "Not tested yet"
 
 [[known_issues]]

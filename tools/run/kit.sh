@@ -6,8 +6,9 @@
 #                                         player's resolution. The AI program already on this machine is put where the tool keeps it.
 # Taken from Broken Sword's and Spyro's tools/run/kit.sh (correct a fault there too). The disc is given with --disc at the first opening: the system's
 # file window cannot be scripted. Window hidden (SHOW=1: shown). Pictures in logs/kit, which is never emptied by hand: give a new folder each time.
+# DISC=france in front: the French program of the same kit, with the French disc.
 # Heavy: through the queue (shared/pool.py).
-source "$(dirname "$0")/env.sh"; MODE="$1"; L="$W/logs/kit/$MODE-$(date +%m%d-%H%M%S)"; CUE="$W/$(ls ISO/*.cue | head -1)"; mkdir -p "$L" logs/shots
+source "$(dirname "$0")/env.sh"; MODE="$1"; L="$W/logs/kit/$MODE-$(date +%m%d-%H%M%S)"; CUE="$W/$CUE"; mkdir -p "$L" logs/shots
 PORT=4479; busy() { lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; }
 free_port() {                       # a compile that the game started can outlive it and keeps the debug port open: wait for it
   local n=0
@@ -21,7 +22,7 @@ open_kit() {                       # open_kit <name> <seconds to wait> <launcher
   local name="$1" limit="$2" script="$3" t; shift 3; free_port; t=$(date +%s)
   ( cd "$K" && exec env -i HOME="$HOME" USER="$USER" TERM=xterm TMPDIR="${TMPDIR:-/tmp}" PSX_VSYNC=0 $HIDE \
       PSX_DEBUG_SERVER=1 PSX_X_INPUT_INJECT_FULL=1 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy ${KIT_ENV:-} LNG_SCRIPT="$script" \
-      zsh -lc 'PATH="$1:$PATH"; shift; exec ./Tomb_Raider_The_Last_Revelation "$@"' kit "$TOOLS" "$@" ) > "$L/$name.log" 2>&1 & R=$!
+      zsh -lc 'PATH="$1:$PATH"; shift; e="$1"; shift; exec "./$e" "$@"' kit "$TOOLS" "$EXE" "$@" ) > "$L/$name.log" 2>&1 & R=$!
   while [ $(( $(date +%s) - t )) -lt "$limit" ]; do
     sleep 2
     busy && { echo "$name: the game runs $(( $(date +%s) - t )) s after opening"; return 0; }
@@ -33,7 +34,7 @@ play() { echo "wait:120;shot:$L/$1-1.png;click:969,820;wait:54000"; }           
 setup_script() { echo "wait:120;shot:$L/$1-1.png;click:374,783;wait:600;shot:$L/$1-2.png;click:483,759;wait:600;shot:$L/$1-3.png;click:969,820;wait:54000"; }
 own_port() {                       # the setup starts the game again without our arguments: the tested copy's game.toml names the project's port
   local f
-  for f in "$K/game.toml" "$K/build-release/game.toml"; do [ -f "$f" ] && "$PY" - "$f" $PORT <<'PY'
+  for f in "$K/$CONFIG" "$K/build-release/$CONFIG"; do [ -f "$f" ] && "$PY" - "$f" $PORT <<'PY'
 import re, sys
 p = sys.argv[1]; s = open(p).read()
 if not re.search(r'(?m)^debug_port\s*=', s):

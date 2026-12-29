@@ -2,6 +2,18 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.3.0 (2026-12-29)
+
+The French disc, and clearer pictures. Your saves stay.
+
+- The French disc, La Révélation Finale (SLES-02239), works: in the same download, open
+  `Tomb_Raider_The_Last_Revelation_France`. Menus, texts and voices are those of the French disc, HD textures too. Use one folder
+  per disc.
+- Dithering is now off by default: the console's pattern of dots, seen larger at a high resolution, hid the textures. To have the
+  console's look, open **Settings**, then **Display**.
+- A newer engine.
+- The first level's end is still reached by a shortcut of the test: it was not walked.
+
 ## 0.2.1 (2026-12-29)
 
 Corrections of the HD textures. Nothing else changes in the game, and your saves stay.

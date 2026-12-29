@@ -20,8 +20,8 @@ find "$K/saves" -type f | sed "s|$K/||"; md5 -q "$K/saves/card1.mcd"
 
 echo "== 2. the new kit unzipped over it, Generate & rebuild, Play"
 unzip -oq "$Z" -d "$K" && own_port || exit 1
-# the note about the older build moves the button some 20 points down
-again="wait:120;shot:$L/over-1.png;click:374,803;wait:600;shot:$L/over-2.png;click:483,759;wait:600;shot:$L/over-3.png;click:969,820;wait:54000"
+# the note about the older build takes two lines: the button stays where a first setup has it
+again="wait:120;shot:$L/over-1.png;click:374,783;wait:600;shot:$L/over-2.png;click:483,759;wait:600;shot:$L/over-3.png;click:969,820;wait:54000"
 open_kit over 2400 "$again" --disc "$CUE"; route over tools/run/update.py card; stop; sleep 3
 NOWEXE=$(exe "$K"); echo "after the rebuild: $(ver "$K"), program $NOWEXE (old one: $OLDEXE)"; [ "$NOWEXE" != "$OLDEXE" ] || { echo "FAILED: still the old game"; exit 1; }
 echo "== 3. the new kit in a new folder, saves and settings copied"

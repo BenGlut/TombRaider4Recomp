@@ -1,43 +1,43 @@
 {
- "version": "0.2.0",
+ "version": "0.2.1",
  "counter": "applied_draws",
- "where": "macOS kit of 0.2.0 installed from its zip, pack made by the launcher from the player's disc on the first Play (43,318 names, 1,193 MB, 170 s), Mac mini (M6), OpenGL 4x, hidden window, one session from power on: title, New Game, Angkor Wat, a walk and the guide's scene, inventory, pause; 59.9 VBlanks/s in the level (tools/run/kit.sh hd)",
+ "where": "macOS kit of 0.2.1 (built on our Mac mini from 81b25ff) unzipped over a 0.2.0 install with its HD pack: the launcher made the pack again (43,318 names, 1,310 pictures changed, 1,193 MB), Mac mini (M6), OpenGL 4x, hidden window, one session from power on: title, New Game, Angkor Wat, a walk and the guide's scene, inventory, pause; 59.9 VBlanks/s in the level (tools/run/kit.sh hd). After a saved state made by 0.2.1 with HD on, loaded in a new run: 89,027 of 99,231 textured draws in HD",
  "scenes": {
   "title menu": [
-   906876,
-   917383
+   938302,
+   949294
   ],
   "New Game, loading and the first scene of Angkor Wat": [
-   6850575,
-   7378143
+   6849116,
+   7376592
   ],
   "Angkor Wat, standing at the start": [
-   727034,
-   780946
+   729437,
+   783523
   ],
   "Angkor Wat, walking and the guide's scene": [
    3120995,
    3489442
   ],
   "before the inventory": [
-   448145,
-   499444
+   446657,
+   497785
   ],
   "inventory": [
-   183300,
-   183300
+   183909,
+   183909
   ],
   "after the inventory, the same view": [
-   448157,
-   499455
+   446676,
+   497803
   ],
   "pause screen": [
-   27090,
-   46354
+   27180,
+   46508
   ],
   "after the pause, the same view": [
-   445446,
-   499446
+   443974,
+   497782
   ]
  },
  "files": {

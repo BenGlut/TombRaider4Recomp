@@ -117,6 +117,7 @@ By edition (the column DISC of the table above; 1 = `game.toml`). Empty = not kn
 |---|---|---|
 | LEVEL | 0x800a8d04 | `tools/run/end.py` |
 | DONE | 0x800a8d7c | `tools/run/end.py` |
+| LARA | 0x801bb894 | `tools/run/soak.py` |
 
 ## Addresses of the game, where they are used
 A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above. For another edition: `tools/study/two_programs.py`.
@@ -128,6 +129,8 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
 - `tools/run/end.py`
   - 3: finished" variable, USA disc: 0x800A8D7C = the number of the next level): a shortcut of the test, the level is not walked. The game then does the
   - 8: LEVEL, DONE = 0x800A8D04, 0x800A8D7C
+- `tools/run/soak.py`
+  - 11: LARA = 0x801BB894 # her item in Angkor Wat, USA disc: object number at +0x0C, life at +0x22, x y z at +0x40
 - `tools/run/update.py`
   - 19: frames(1200); shot('card-loaded'); say('level', u8(0x800A8D04))
   - 20: if u8(0x800A8D04) != 1: fail('the card did not load Angkor Wat')

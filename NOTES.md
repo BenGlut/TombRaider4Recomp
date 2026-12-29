@@ -142,7 +142,24 @@ expected), a 0.2.1 state saved with HD keeps 89,027 of 99,231 textured draws in 
 - The wall near the camera is replaced, the relief too: its picture in the pack has both passes, and this run's picture 60 is the
   film's, dot for dot. The relief is a soft picture stretched large, so it gains less than the bricks.
 
-## Dithering (rule C92)
+## Dithering and texture filter (rule C92; 2026-12-29, SKYNET, HD on, 4x, engine `c0a9650d`, `tools/run/hdtake.py dither`)
 
-0.2.1 keeps the engine's default, `[video] dithering` "on": it is a correction, and "off" did not change the black dots. The three
-modes (off, on, fine) are still to be compared in three scenes, HD on, for 0.3.0.
+- **0.3.0: `[video] dithering = "off"` in game.toml.** The dots seen on the near wall and in dark places were the console's pattern,
+  4 dots wide at 4x; "off" removes them, "fine" leaves a fine pattern. No bands seen in the light shaft, the inventory or the title
+  letters. The player can still choose. No sky in Angkor Wat's first rooms.
+- Texture filter "bilinear" against "nearest": it only rounds the steps of the HD dots, seen when zoomed; cut-out grass a little
+  softer; letters the same; no dark or see-through line at any edge. 25 to 82 % of dots change, by 2 to 5 levels of 255 on average.
+  Not taken.
+
+## Real play in the long runs (rule C98; pictures looked at 2026-12-29)
+
+| Run | Pictures (one every two minutes) | Sound heard |
+|---|---|---|
+| 0.1.0, 30 min (the published figure) | 14 of 14: Lara alive in Angkor Wat, another place each time | 105 s |
+| 0.2.0, 20 min | 9 of 9 | 306 s |
+| 0.2.1, 20 min, three runs | 9 of 9 in each | 56, 62 and 77 s |
+
+- The published 30 minutes were play: no correction. Those runs did not read her life or position, so a death followed at once by a
+  reload between two pictures cannot be excluded. Little sound is the level (the track is cut after the guide's words, see above).
+- From 0.3.0 `tools/run/soak.py` reads life and position after every move, loads its own save state when she is dead or stays in
+  one place, and prints `played X of Y minutes, N deaths, sound heard Z s`.

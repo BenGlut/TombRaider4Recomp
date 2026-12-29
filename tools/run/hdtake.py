@@ -5,7 +5,9 @@
   stills <folder>   New Game: title menu, the guide's scene, the inventory (the carved wall is a picture of the film)
   walls <folder>    Tomb Raider 5's HD probe (its walls.py) on this film: textured draws, those replaced, pictures assembled by the engine each
                     second, and every texture of the first two seconds dumped. For the surfaces that stay original. walls.sh does it all
-  dither <folder>   rule C92: the film's run with pictures 60 (a wall seen from near) and 600, then the inventory. PSX_DITHERING=0, 1 or 2
+  dither <folder>   rule C92 and the texture filter: the title menu, the film's run with pictures 60 (a wall seen from near), 240 (the carved
+                    wall) and 600, then the inventory. PSX_DITHERING=0, 1 or 2; PSX_TEXTURE_FILTER=0 (nearest) or 1 (bilinear)
+  perf <folder>     the film's run without pictures: the GPU time of a frame (the engine's frame_perf), read every 120 pictures
 The game is paused at the start and only ever advanced picture by picture, and every input is given at the same picture number: two runs are the
 same run, with and without the pack. No save state: a loaded state does not bring the HD pictures back (their names come with the uploads).
 The card is the one of tools/run/angkor.py."""
@@ -30,8 +32,10 @@ def start():
     r = call('pause')
     if not r.get('ok'): fail(f'{r} (PSX_X_DEBUG_PAUSE=1 is missing)')
     to(3600)                                                   # the title menu
-def load_game():
-    start(); tap('DOWN', 90); tap('CROSS', 300)
+def load_game(title=None):
+    start()
+    if title: hires(title)
+    tap('DOWN', 90); tap('CROSS', 300)
     for _ in range(3): tap('CROSS', 420)
     step(1200 + STAND)
 def hd():
@@ -111,9 +115,18 @@ elif MODE == 'walls':
     for r in rows: say(r['pictures'], 'asked', r['draw_queries'], 'replaced', r['ready_draws'], 'assembled', r['composition_builds'], 'a second')
     json.dump(dict(seconds=rows, last=seen[-1]), open(f'{OUT}/walls.json', 'w'), indent=1)
 elif MODE == 'dither':
-    load_game()
-    walk(lambda at: hires(f'{OUT}/f{at - 1:04d}.png') if at - 1 in (60, 600) else None)
+    load_game(f'{OUT}/title.png')
+    say('dithering', call('dithering').get('mode'), 'texture filter', call('texture_filter').get('mode'))
+    walk(lambda at: hires(f'{OUT}/f{at - 1:04d}.png') if at - 1 in (60, 240, 600) else None)
     tap('SELECT', 150); hires(f'{OUT}/inventory.png'); no_unknown()
+elif MODE == 'perf':
+    import json
+    load_game(); rows = []
+    walk(lambda at: rows.append(call('frame_perf')) if at % 120 == 0 else None); no_unknown()
+    json.dump(rows, open(f'{OUT}/perf.json', 'w'), indent=1)
+    def of(r, k): return r.get(k) if k in r else next((v[k] for v in r.values() if isinstance(v, dict) and k in v), None)
+    avg = [of(r, 'scene_gpu_ms_avg') for r in rows]; top = [of(r, 'scene_gpu_ms_max') for r in rows]
+    say('GPU ms a frame', f'{sum(avg) / len(avg):.3f}', 'at most', f'{max(top):.3f}', 'present', f"{sum(of(r, 'present_gpu_ms_avg') for r in rows) / len(rows):.3f}")
 elif MODE == 'draws':                        # the same moment on build-measure: the frame's GPU commands and the video memory
     import json
     start(); step(150); tap('CROSS', 30); step(1798); step(2); f = frame()

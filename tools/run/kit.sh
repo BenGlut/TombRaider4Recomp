@@ -6,6 +6,7 @@
 #                                         player's resolution. The AI program already on this machine is put where the tool keeps it.
 # Taken from Broken Sword's and Spyro's tools/run/kit.sh (correct a fault there too). The disc is given with --disc at the first opening: the system's
 # file window cannot be scripted. Window hidden (SHOW=1: shown). Pictures in logs/kit, which is never emptied by hand: give a new folder each time.
+# kit.sh blink <set up kit folder>         HD on: every game frame read, still and walking, for HD pictures that blink (tools/run/blink.py).
 # DISC=france in front: the French program of the same kit, with the French disc.
 # Heavy: through the queue (shared/pool.py).
 source "$(dirname "$0")/env.sh"; MODE="$1"; L="$W/logs/kit/$MODE-$(date +%m%d-%H%M%S)"; CUE="$W/$CUE"; mkdir -p "$L" logs/shots
@@ -69,6 +70,10 @@ hd)
   T0=$(date +%s); open_kit hd 1800 "$S;wait:54000"; echo "pack and start: $(( $(date +%s) - T0 )) s"
   cat "$P/status.txt"; echo "$(du -sm "$P/replacements" | cut -f1) MB, $(ls "$P/replacements" | wc -l | tr -d ' ') pictures"
   route hd tools/run/hd.py; stop ;;
+blink)
+  K="$(cd "$2" && pwd)" && own_port || exit 1
+  KIT_ENV=PSX_X_DEBUG_PAUSE=1 open_kit blink 600 "$(play blink)"
+  route blink tools/run/blink.py; stop ;;
 soak)
   K="$(cd "$2" && pwd)" && own_port || exit 1
   open_kit soak 120 "$(play soak)"

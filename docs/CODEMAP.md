@@ -64,6 +64,7 @@ Version 0.3.0. psxrecomp c0a9650db6; recomp-ui c40e9d59d1
 ## tools/run
 - `angkor.py`: save|load: New Game to Angkor Wat, then save: sound over 30 s, Lara walks forward, the inventory's Save writes the card; RAM (at the start, after the ...
 - `angkor.sh`: Angkor Wat with sound, a walk, a save, a new start, the save loaded.
+- `blink.py`: does an HD picture blink?
 - `build.sh`: [measure]: the program, in build-release/.
 - `cdtrace.py`: new|load: every CD command the game gives, with the drive's answer and the game function that gave it, into logs/cd-<mode>.txt: 'new' from the first ...
 - `cdwho.py`: which part of the game stops the level's music after the guide's first words?
@@ -123,6 +124,8 @@ By edition (the column DISC of the table above; 1 = `game.toml`). Empty = not kn
 
 ## Addresses of the game, where they are used
 A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above. For another edition: `tools/study/two_programs.py`.
+- `tools/run/blink.py`
+  - 32: if u8(0x800A8D04) != 1: fail('the card did not load Angkor Wat')
 - `tools/run/cdwho.py`
   - 3: 0x80065748, 0x80065688) and every write of the track number and of the player's state, from the first walk on."""
   - 8: for t in ('0x80065748', '0x80065688', '0x800657F0'): print(call('fntrace_arm', target=t))

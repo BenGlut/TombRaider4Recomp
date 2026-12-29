@@ -102,8 +102,8 @@ page).
 
 - Taken in 0.2.1 (engine branch `tr4-0.2.1` = `315e3cd6`): HD pictures come back after a save state is loaded (only for states saved
   by the new build with the pack on); a texture page past the right edge of video memory (`5749b720`).
-- Still to look at for 0.3.0: `cca5b80d` (branch hd-semi-native-stp), a black shadow under Lara in Tomb Raider 2. Compare ours with
-  HD on and off.
+- 0.3.0 has `cca5b80d` (in `c0a9650d`), the black shadow under Lara seen in Tomb Raider 2. Ours, compared with HD off and on on
+  the 0.3.0 kit: the same small reddish spot between her feet, not black.
 
 ## HD: opaque black dots on see-through pictures (2026-12-29)
 
@@ -178,5 +178,17 @@ expected), a 0.2.1 state saved with HD keeps 89,027 of 99,231 textured draws in 
   93.0 %, inventory 100 %, pause screen 66 %.
 - Memory card (`DISC=france tools/run/angkor.sh`): saved in Angkor Wat (`BESLES-02239`, "Sauvegarde réussie"), loaded from the title
   after a new start, Lara back at the walked position; unknown dispatches 0, no sound gap.
-- Still to do: a kit trial, speed and sound.
+- Kit trial as a new player, with both discs (`[DISC=france] tools/run/kit.sh first`): passed (below). Speed and sound of the French
+  program were not measured.
 - The European disc (SLES-02238) has the same boot program as the French one under another name (`SLES_022.38`): not offered yet.
+
+## 0.3.0: kit trials and update (2026-12-29, SKYNET; Mac kit built on our Mac mini from 1501984)
+
+- `tools/run/kit.sh first`, American then French disc: Generate & rebuild from the launcher, Angkor Wat, a save on the card, quit,
+  open again, PLAY, load: Lara back where she saved. Unknown dispatches 0 in both.
+- `tools/run/update.sh` over a 0.2.1 install made new for the trial (our own 0.2.1 kit, same sources as the release but for notes and
+  test tools): the launcher asks for Generate & rebuild; card save, save state and volume 80 kept; dithering goes from on to off; the
+  HD pack is left untouched (43,318 pictures); a state saved with HD keeps 89,636 of 99,809 textured draws in HD after a new start;
+  the updated folder and a new folder hold the same code (same text size, symbols and codegen hash).
+- The GitHub kits (macOS, Windows, Linux) of 1501984 build (run 52588445283). Only the macOS one was started.
+- The end of the first level was not walked: moved to 0.4.0.

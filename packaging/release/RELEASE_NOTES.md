@@ -1,11 +1,14 @@
-Tomb Raider: The Last Revelation Recompiled 0.2.0
+Tomb Raider: The Last Revelation Recompiled 0.2.1
 
-**HD textures, made on your computer from your own disc.** In the launcher, turn on "HD Textures (from your disc)": the pack is made
-once (about 1.2 GB, about two and a half minutes on an Apple M6), then press Play. Off by default. OpenGL only. The legal screens at the
-start and the films keep their original pictures.
+**Corrections of the HD textures.** 0.2.0 showed black dots around lights with "HD Textures (from your disc)" on; they are gone.
+A saved state made with HD textures on now keeps them when you load it.
 
-**Updating from 0.1.x:** unzip over your old folder, open the game and click "Generate & rebuild" (the whole game is compiled again,
-some minutes). Your saves and settings stay.
+**Updating:** unzip over your old folder, open the game and click "Generate & rebuild" (the whole game is compiled again, some
+minutes), then PLAY. With HD textures on, the launcher then makes the pack again (about 1.2 GB, about three minutes on an Apple M6,
+longer on an older computer). Your saves and settings stay.
+
+**New here?** HD textures are made on your computer from your own disc: turn on "HD Textures (from your disc)" in the launcher. Off by
+default. OpenGL only. The legal screens at the start and the films keep their original pictures.
 
 This is still an early version, for the American disc (SLUS-00885): the first level, Angkor Wat, was played by a script on macOS,
 with its sound, and a saved game was loaded again after a restart. Its end was reached by a shortcut of the test, and the second level loaded and started. The later levels are not tested.

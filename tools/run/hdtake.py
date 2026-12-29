@@ -66,7 +66,7 @@ if MODE == 'take':
     for at in range(total): smaller(f'{OUT}/frames/f{at:04d}.png')
     open(f'{OUT}/inputs.txt', 'w').write(''.join(f'{n} {keys or "-"}\n' for keys, n in SCENE))
     applied, asked = a1[0] - a0[0], a1[1] - a0[1]
-    open(f'{OUT}/take.txt', 'w').write(f'''Tomb Raider: The Last Revelation (USA disc, SLUS-00885), the development build of this computer (same game code as the kit of 0.2.0): Angkor Wat
+    open(f'{OUT}/take.txt', 'w').write(f'''Tomb Raider: The Last Revelation (USA disc, SLUS-00885), the development build of this computer (same game code as the kit of the same version): Angkor Wat
 pictures: frames/f0000.png to f{total - 1:04d}.png, {total}, one a game refresh (60 a second); the game itself draws a new one every second refresh
 internal resolution 4x
 HD textures: {f"on, {applied} of {asked} textured draws" if a1[2] else "off"}

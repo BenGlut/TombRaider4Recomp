@@ -2,6 +2,16 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.2.1 (2026-12-29)
+
+Corrections of the HD textures. Nothing else changes in the game, and your saves stay.
+
+- 0.2.0 showed black dots around lights with HD textures on. Corrected: the launcher makes the HD pack again on the first Play
+  after the update (about 1.2 GB, about three minutes on an Apple M6).
+- With HD textures on, a saved state made by 0.2.1 keeps them when you load it (before, the scene came back with the disc's textures
+  until the game sent its pictures again). A state saved by an older version gets them back when the game does so.
+- From the engine, found in another game: a texture at the right edge of the console's video memory can be replaced too.
+
 ## 0.2.0 (2026-12-29)
 
 HD textures, made on your computer from your own disc.

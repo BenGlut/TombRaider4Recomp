@@ -98,17 +98,22 @@ page).
 - What stays original: the films, the six legal screens (GAMEWAD entries 41..46, written straight to the screen), and polygons of one flat
   colour (one texel: nothing to enlarge). In Angkor Wat, 337 of the 340 polygons found in no picture of the pack are of that kind.
 
-## For 0.3.0: engine commits to take (2026-12-29)
+## Engine commits (2026-12-29)
 
-- HD pictures come back after a save state is loaded: `973e032f` (BenGlut/psxrecomp, branch crash3-0.4.0; the same change as `315e3cd6`
-  in CrashBandicootRecomp/psxrecomp, which sits on 042dc5e4 like ours). Only for states saved by the new build with the pack on.
-- Texture page past the right edge of video memory: `5749b720`.
-- `cca5b80d` (branch hd-semi-native-stp): a black shadow under Lara in Tomb Raider 2. Compare ours with HD on and off.
+- Taken in 0.2.1 (engine branch `tr4-0.2.1` = `315e3cd6`): HD pictures come back after a save state is loaded (only for states saved
+  by the new build with the pack on); a texture page past the right edge of video memory (`5749b720`).
+- Still to look at for 0.3.0: `cca5b80d` (branch hd-semi-native-stp), a black shadow under Lara in Tomb Raider 2. Compare ours with
+  HD on and off.
 
 ## HD: opaque black dots on see-through pictures (2026-12-29)
 
 In 0.2.0 the lens flares of the guide's scene have a dotted black rim with HD on. Cause: `tools/assets/dualpass.py`
 (`texture_1`) gives alpha 255 to the dots where the smoothed outline covers a hole, also in a picture whose colours are all
-see-through. Fix tested (not yet in the tree): `logs/assets-fix/dualpass.py`; then raise `VERSION` in `tr4_hdpack.py`.
+see-through. Fixed in 0.2.1 by the common tool's line (pack `VERSION` 2 and `kToolVersion` 2 in the plugin).
 `tools/run/hdtake.py halo <folder>` takes the picture to compare, `draws <folder>` dumps the frame's GPU commands.
 Engine repairs cca5b80d and 12ef1633 and dithering off were tried: no change.
+
+## Dithering (rule C92)
+
+0.2.1 keeps the engine's default, `[video] dithering` "on": it is a correction, and "off" did not change the black dots. The three
+modes (off, on, fine) are still to be compared in three scenes, HD on, for 0.3.0.

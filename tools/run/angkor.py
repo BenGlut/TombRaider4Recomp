@@ -2,7 +2,7 @@
 """angkor.py save|load: New Game to Angkor Wat, then
   save: sound over 30 s, Lara walks forward, the inventory's Save writes the card; RAM (at the start, after the walk) and video memory in logs/.
   load: from a new start, the title's Load Game brings her back: Lara's x, y, z must be the ones of the walk, not the start's.
-USA disc (SLUS-00885). Start the pair with no save on the test card: tools/run/angkor.sh. The logs/ dumps are game data: never committed."""
+USA disc (SLUS-00885), or the French one (SLES-02239) with DISC=france. Start the pair with no save on the test card: tools/run/angkor.sh. The logs/ dumps are game data: never committed."""
 import glob, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from steps import *
@@ -18,7 +18,8 @@ def vram():
                 image[((y + row) * 1024 + x) * 2:((y + row) * 1024 + x + 128) * 2] = line
     open(f'{W}/logs/vram.bin', 'wb').write(image)
 CARDS = os.environ.get('CARD_DIR', f'{W}/saves-test')                       # a kit keeps its cards in its own folder (tools/run/kit.sh)
-def saved(): return any(b'BASLUS-00885' in open(f, 'rb').read() for f in glob.glob(f'{CARDS}/**/card*.mcd', recursive=True))
+NAME = 'BESLES-02239' if os.environ.get('DISC') == 'france' else 'BASLUS-00885'     # the name of the save on the card
+def saved(): return any(NAME.encode() in open(f, 'rb').read() for f in glob.glob(f'{CARDS}/**/card*.mcd', recursive=True))
 def sound(label, n=1800):
     a = call('audio_stats'); frames(n); b = call('audio_stats')
     say(label, {y['name']: y['audible'] - x['audible'] for x, y in zip(a['taps'], b['taps'])}, 'underruns', b.get('out', {}).get('underruns'))
@@ -36,7 +37,7 @@ if mode == 'save':
         press('CROSS', hold=8, after=420); shot(f'card-{i}')
     frames(600); shot('after-save')
     if not saved(): fail('nothing was saved on the card')
-    say('saved: BASLUS-00885 is on the card')
+    say(f'saved: {NAME} is on the card')
 else:
     call('turbo', enabled=0); press('DOWN', hold=8, after=90); shot('title-down')
     press('CROSS', hold=8, after=300); shot('load-1')

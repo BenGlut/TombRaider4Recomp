@@ -176,5 +176,7 @@ expected), a 0.2.1 state saved with HD keeps 89,027 of 99,231 textured draws in 
   at 0x7000 on the American one; `tr4_textures.py` now computes it (37 level files on each of the three discs; American pack
   unchanged). French pack: 43,303 pictures, 1,193 MB, 209 s on the Apple M6; draws with an HD picture: title 98.6 %, Angkor Wat
   93.0 %, inventory 100 %, pause screen 66 %.
-- Still to do: the save and load on the card, a kit trial, speed and sound.
+- Memory card (`DISC=france tools/run/angkor.sh`): saved in Angkor Wat (`BESLES-02239`, "Sauvegarde réussie"), loaded from the title
+  after a new start, Lara back at the walked position; unknown dispatches 0, no sound gap.
+- Still to do: a kit trial, speed and sound.
 - The European disc (SLES-02238) has the same boot program as the French one under another name (`SLES_022.38`): not offered yet.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tr4_hdpack.py - make an HD texture pack for Tomb Raider: The Last Revelation (PS1, 1999, USA) from your own disc. Python 3, standard
+"""tr4_hdpack.py - make an HD texture pack for Tomb Raider: The Last Revelation (PS1, 1999, American or European disc) from your own disc. Python 3, standard
 library only.
 
   tr4_hdpack.py <disc.cue | disc.bin> --out <pack dir> [--ai [<Real-ESRGAN dir>]] [--gpu N] [--jobs N]

@@ -1,8 +1,8 @@
 """tr4_textures.py: the textures of Tomb Raider: The Last Revelation (PlayStation, 1999), read from the player's own disc. Python 3,
 standard library only.
 
-Everything is in GAMEWAD.OBJ: 256 pairs (place, size), then the files. A level file holds, at 0x7000, a header of words: -0x81, then places
-counted from 0x7000. Word 3 is the level's texture block: 512 KB of raw video memory, 512 words a line, the area x 512..1023, y 0..511
+Everything is in GAMEWAD.OBJ: 256 pairs (place, size), then the files. A level file holds, after its own code module (header() below), a header of words: -0x81, then places
+counted from there. Word 3 is the level's texture block: 512 KB of raw video memory, 512 words a line, the area x 512..1023, y 0..511
 (palettes of 16 colours in the last columns), which the game sends in two halves of 256 lines. In the level's data, tables of 16-byte records:
   a face of a room or of a model: (u0 v0, palette) (u1 v1, page) (u2 v2, -) (u3 v3, kind); a triangle's fourth pair is empty,
   a sprite:                       (left top right bottom, four s16) (palette, page) (u0 v0 u1 v1),
@@ -42,7 +42,11 @@ class Disc:
         return raw[at % 2048:at % 2048 + size]
 
 WAD = 'GAMEWAD.OBJ'
-HEADER = 0x7000
+def header(first):
+    """A level file begins with a code module of its own (two sizes, the code, its relocations); the header starts at the next sector after it:
+    0x7000 on the American disc, 0x7800 on the European ones."""
+    size, reloc = struct.unpack_from('<II', first)
+    return (8 + size + reloc + 0x7FF) & ~0x7FF
 BLOCK = 0x80000
 HALF = BLOCK // 2
 
@@ -51,13 +55,15 @@ def levels(disc):
     head = struct.unpack('<512I', disc.read(WAD, 0, 2048)); out = []
     for i in range(256):
         at, size = head[2 * i], head[2 * i + 1]
-        if size > HEADER + BLOCK and disc.read(WAD, at + HEADER, 4) == b'\x7f\xff\xff\xff': out.append((i, at, size))
+        if size <= BLOCK + 0x800 or at + size > disc.files[WAD][1]: continue
+        start = header(disc.read(WAD, at, 8))
+        if start + BLOCK < size and disc.read(WAD, at + start, 4) == b'\x7f\xff\xff\xff': out.append((i, at, size))
     return out
 
 def parts(data):
     """-> (the texture block, the rest of the level file)"""
-    start = HEADER + struct.unpack_from('<I', data, HEADER + 12)[0]
-    if not HEADER < start <= len(data) - BLOCK: return None
+    head = header(data); start = head + struct.unpack_from('<I', data, head + 12)[0]
+    if not head < start <= len(data) - BLOCK: return None
     return data[start:start + BLOCK], data[:start] + bytes(-BLOCK % 16) + data[start + BLOCK:]
 
 # What no table names: the font (the same in every level file; its palette is the line under the letters) and, beside it, one picture of the

@@ -172,5 +172,9 @@ expected), a 0.2.1 state saved with HD keeps 89,027 of 99,231 textured draws in 
   dispatches 0.
 - The American config is unchanged on purpose: listing the set there would give its save states new names (`_disc1`) and hide the
   ones of 0.2.1. So a player who owns both discs uses one folder for each (to say in the README).
-- Still to do: the save and load on the card, HD textures (the package targets SLUS-00885 only), a kit trial, speed and sound.
+- HD textures: a level file starts with a code module of its own, longer on the European discs, so its header is at 0x7800 there and
+  at 0x7000 on the American one; `tr4_textures.py` now computes it (37 level files on each of the three discs; American pack
+  unchanged). French pack: 43,303 pictures, 1,193 MB, 209 s on the Apple M6; draws with an HD picture: title 98.6 %, Angkor Wat
+  93.0 %, inventory 100 %, pause screen 66 %.
+- Still to do: the save and load on the card, a kit trial, speed and sound.
 - The European disc (SLES-02238) has the same boot program as the French one under another name (`SLES_022.38`): not offered yet.

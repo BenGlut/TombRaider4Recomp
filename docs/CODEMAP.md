@@ -56,7 +56,7 @@ Version 0.2.1. psxrecomp c0a9650db6; recomp-ui c40e9d59d1
 ## tools/assets
 - `dualpass.py` [source --out --ai --gpu --ai-cache --directml --launcher --jobs]: "DualPass HD", one tool for every game.
 - `dualpass_dml.py` [--cards --install --run --models --adapter src dst]: a second way to run pass 2 of dualpass.py, for NVIDIA cards on Windows: the same model on DirectML instead of Vulkan.
-- `tr4_hdpack.py`: make an HD texture pack for Tomb Raider: The Last Revelation (PS1, 1999, USA) from your own disc.
+- `tr4_hdpack.py`: make an HD texture pack for Tomb Raider: The Last Revelation (PS1, 1999, American or European disc) from your own disc.
 - `tr4_textures.py`: the textures of Tomb Raider: The Last Revelation (PlayStation, 1999), read from the player's own disc.
 - `unnamed.py`: <folder of dumped textures> <file of the pack's names> [out]: the dumped textures the pack has no picture for, sorted by the reason the names give, ...
 - `xxh3.py`: XXH3 64 bits, seed 0, in plain Python: the hash by which the engine names a texture. xxh3(bytes) -> int.

@@ -12,6 +12,9 @@ prepare = "tr4.hd-textures"
 [[target]]
 game_id = "SLUS-00885"
 
+[[target]]
+game_id = "SLES-02239"
+
 [[feature]]
 id = "hd-textures"
 name = "HD Textures (from your disc)"

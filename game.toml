@@ -42,6 +42,8 @@ overlay_cache = true
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
+# the console's 4x4 pattern is 4 dots wide at 4x and hides the textures (rule C92, NOTES.md)
+dithering = "off"
 
 [controller]
 default_mode = "digital"

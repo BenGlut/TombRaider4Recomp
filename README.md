@@ -24,10 +24,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/readme/hero.webp" alt="Lara runs through the first level, Angkor Wat" width="760">
+  <img src="docs/readme/hero.webp" alt="Lara runs through Angkor Wat: original textures on the left, DualPass HD on the right" width="760">
 </p>
 
-<p align="center"><sub>Recorded from this port.</sub></p>
+<p align="center"><sub>Recorded from this port, version 0.2.0, slowed down. Left: the textures of the disc. Right: the HD textures your computer makes from it.</sub></p>
 
 <p align="center">
   The guide in your language:
@@ -61,8 +61,8 @@
 
 | | | |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/title.jpg" alt="The title screen"> | <img src="docs/screenshots/scene.jpg" alt="Werner Von Croy in the opening scene"> | <img src="docs/screenshots/level1.jpg" alt="Lara at the start of Angkor Wat"> |
-| <img src="docs/screenshots/level2.jpg" alt="Lara walks in Angkor Wat"> | <img src="docs/screenshots/level3.jpg" alt="Lara in a courtyard of Angkor Wat"> | <img src="docs/screenshots/inventory.jpg" alt="The inventory, on Save"> |
+| <img src="docs/screenshots/title.jpg" alt="The title screen"> | <img src="docs/screenshots/scene.jpg" alt="Werner Von Croy in the opening scene"> | <img src="docs/screenshots/level1.jpg" alt="Lara in front of a carved wall, HD textures on"> |
+| <img src="docs/screenshots/level2.jpg" alt="Lara walks in Angkor Wat"> | <img src="docs/screenshots/level3.jpg" alt="Lara turns beside a stone block, HD textures on"> | <img src="docs/screenshots/inventory.jpg" alt="The inventory, on Save"> |
 
 <p align="center"><sub>Pictures from this port, drawn at four times the console's resolution.</sub></p>
 

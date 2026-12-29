@@ -98,3 +98,6 @@ starvation_dump.jsonl
 /remote/
 /saves-test/
 *.sbi
+
+# films and stills taken from the disc: never committed
+/hero/

@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""hdtake.py: the HD film of the page, the same moment with and without the pack, and four stills. IR=4x PSX_X_DEBUG_PAUSE=1.
+  take <folder>     the card's save loaded by Load Game, then SCENE: frames/f0000.png and up (one a VBlank, 60 a second), inputs.txt, take.txt
+  sound <folder>    the same run again, at a stretch: sound.wav. On build-measure (the program that keeps the sound)
+  stills <folder>   New Game: title menu, the guide's scene, the inventory (the carved wall is a picture of the film)
+The game is paused at the start and only ever advanced picture by picture, and every input is given at the same picture number: two runs are the
+same run, with and without the pack. No save state: a loaded state does not bring the HD pictures back (their names come with the uploads).
+The card is the one of tools/run/angkor.py."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from steps import *
+MODE = sys.argv[1]; OUT = os.path.abspath(sys.argv[2]); os.makedirs(OUT, exist_ok=True)
+# past a brick block, the carved wall behind, a turn to the tree and the light shaft where the guide stands (R1 = walk)
+SCENE = [('LEFT', 45), ('UP+R1', 300), ('RIGHT', 90), ('UP+R1', 525)]
+STAND = 180          # pictures between the loaded game and the first filmed one
+def step(n):
+    while n > 0:
+        k = min(n, 250); r = call('step', frames=k, wait=True); n -= k
+        if not r.get('ok'): fail(f'step: {r}')
+def to(n):
+    """Advance to picture n of the run."""
+    f = frame()
+    if f > n: fail(f'picture {n} has gone by, the game is at {f}')
+    step(n - f)
+def tap(keys, after, n=8): put(1, keys); step(n); put(1); step(after)
+def start():
+    r = call('pause')
+    if not r.get('ok'): fail(f'{r} (PSX_X_DEBUG_PAUSE=1 is missing)')
+    to(3600)                                                   # the title menu
+def load_game():
+    start(); tap('DOWN', 90); tap('CROSS', 300)
+    for _ in range(3): tap('CROSS', 420)
+    step(1200 + STAND)
+def hd():
+    h = call('hd_textures'); return h.get('applied_draws', 0), h.get('draw_queries', 0), h.get('replacement_count', 0)
+def walk(each=None):
+    at = 0
+    for keys, n in SCENE:
+        put(1, keys)
+        if not each: step(n); at += n; continue
+        for _ in range(n): step(1); at += 1; each(at)
+    put(1)
+def smaller(path):
+    """The same PNG, compressed: the game writes its pictures without compression (6 MB each)."""
+    d = open(path, 'rb').read(); i = 8; out = d[:8]; z = b''
+    def chunk(k, c): return struct.pack('>I', len(c)) + k + c + struct.pack('>I', zlib.crc32(k + c))
+    while i < len(d):
+        n, k = struct.unpack('>I4s', d[i:i + 8]); c = d[i + 8:i + 8 + n]; i += 12 + n
+        if k == b'IDAT': z += c; continue
+        if k == b'IEND': out += chunk(b'IDAT', zlib.compress(zlib.decompress(z), 6))
+        out += chunk(k, c)
+    open(path, 'wb').write(out)
+def hires(path):
+    if os.path.exists(path): os.remove(path)
+    if not call('screenshot_hires', path=path).get('ok'): fail(f'no picture {path}')
+def no_unknown():
+    miss = call('dispatch_stats').get('miss_total')
+    if miss != 0: fail(f'code was called that nobody translated: {miss}')
+
+total = sum(n for _, n in SCENE)
+if MODE == 'take':
+    os.makedirs(f'{OUT}/frames', exist_ok=True)
+    load_game(); a0 = hd()
+    walk(lambda at: hires(f'{OUT}/frames/f{at - 1:04d}.png'))
+    a1 = hd(); no_unknown()
+    for at in range(total): smaller(f'{OUT}/frames/f{at:04d}.png')
+    open(f'{OUT}/inputs.txt', 'w').write(''.join(f'{n} {keys or "-"}\n' for keys, n in SCENE))
+    applied, asked = a1[0] - a0[0], a1[1] - a0[1]
+    open(f'{OUT}/take.txt', 'w').write(f'''Tomb Raider: The Last Revelation (USA disc, SLUS-00885), the development build of this computer (same game code as the kit of 0.2.0): Angkor Wat
+pictures: frames/f0000.png to f{total - 1:04d}.png, {total}, one a game refresh (60 a second); the game itself draws a new one every second refresh
+internal resolution 4x
+HD textures: {f"on, {applied} of {asked} textured draws" if a1[2] else "off"}
+how it was played: by a script, not a person, with the pad, from a loaded memory-card save
+unknown dispatches: 0
+''')
+    say('film', total, 'pictures, HD', applied, 'of', asked)
+elif MODE == 'sound':
+    load_game()
+    def samples():
+        r = call('audio_wav', path=f'{OUT}/one.wav', tap=0, start=-1, count=1)
+        if not r.get('ok'): fail(f'no sound: {r}')
+        return r['tap_total']
+    a = samples(); walk(); b = samples()
+    r = call('audio_wav', path=f'{OUT}/sound.wav', tap=0, start=str(a), count=str(b - a))
+    if not r.get('ok'): fail(f'no sound: {r}')
+    os.remove(f'{OUT}/one.wav'); picture(f'{OUT}/end-of-sound.png'); no_unknown()
+    open(f'{OUT}/take.txt', 'a').write(f'sound: sound.wav, 44100 Hz stereo, {b - a} samples, the same run played again\n')
+    say('sound', (b - a) / 44100, 's')
+elif MODE == 'stills':
+    def still(name):
+        a0 = hd(); step(2); a1 = hd(); hires(f'{OUT}/{name}.png'); smaller(f'{OUT}/{name}.png')
+        say('still', name, 'HD', a1[0] - a0[0], 'of', a1[1] - a0[1])
+    start(); step(150); still('title')
+    tap('CROSS', 30); step(2098); still('guide')                # Lara and the guide: no lens flare in this view
+    step(4200); tap('SELECT', 150); tap('LEFT', 120); still('inventory'); no_unknown()
+elif MODE == 'halo':                                           # the guide's close-up with the lens flare, to compare engine repairs
+    start(); step(150); tap('CROSS', 30); step(1798); step(2); hires(f'{OUT}/halo.png'); smaller(f'{OUT}/halo.png'); no_unknown()
+else: sys.exit(__doc__)
+print('ROUTE OK')

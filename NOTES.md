@@ -149,7 +149,7 @@ expected), a 0.2.1 state saved with HD keeps 89,027 of 99,231 textured draws in 
   letters. The player can still choose. No sky in Angkor Wat's first rooms.
 - Texture filter "bilinear" against "nearest": it only rounds the steps of the HD dots, seen when zoomed; cut-out grass a little
   softer; letters the same; no dark or see-through line at any edge. 25 to 82 % of dots change, by 2 to 5 levels of 255 on average.
-  Not taken.
+  Not taken. Speed not measured: the release build has no GPU timer (`frame_perf` needs `PSX_DEBUG_TOOLS`).
 
 ## Real play in the long runs (rule C98; pictures looked at 2026-12-29)
 

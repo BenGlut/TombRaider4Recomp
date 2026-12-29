@@ -13,9 +13,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "${ROOT}"
 ARTIFACT="${1:-linux-x64}"
+# One program per disc (CMakeLists.txt). The framework's packager takes one; the French one is added to its zip below.
 EXE=Tomb_Raider_The_Last_Revelation
-if [[ -d generated ]]; then
-  echo "error: generated/ exists; package the kit from a clean checkout" >&2
+FRANCE=${EXE}_France
+if compgen -G "generated*" >/dev/null; then
+  echo "error: a generated folder exists; package the kit from a clean checkout" >&2
   exit 1
 fi
 host_cmake_args=()
@@ -48,14 +50,14 @@ if [[ "${SKIP_BUILD:-0}" != 1 ]]; then
 fi
 if [[ "$(uname -s)" == Darwin ]]; then
   # Refuse a kit that would only start where Homebrew libraries are installed.
-  if otool -L "build-ci/${EXE}" build-recompiler/psxrecomp-game \
+  if otool -L "build-ci/${EXE}" "build-ci/${FRANCE}" build-recompiler/psxrecomp-game \
        build-recompiler/psxrecomp-bios 2>/dev/null | grep -E '/opt/homebrew/|/usr/local/'; then
     echo "error: the kit links Homebrew libraries (listed above)" >&2
     exit 1
   fi
 fi
 args=()
-for f in CMakeLists.txt game.toml game_options.toml VERSION codegen_setup.c \
+for f in CMakeLists.txt game.toml "${FRANCE}.game.toml" game_options.toml VERSION codegen_setup.c \
          codegen_setup.h psx_symbols.h symbols.toml catalog_identity.json \
          disc_probe.json README.md LICENSE .recomp.json assets/psxrecomp.ico \
          assets/psxrecomp.png; do
@@ -69,7 +71,7 @@ TOMBRAIDER4_RELEASE_VERSION="$(cat VERSION)" psxrecomp/tools/package_setup_host.
   --display-name "Tomb Raider: The Last Revelation Recompiled" \
   --recompiler-build build-recompiler --version-env TOMBRAIDER4_RELEASE_VERSION \
   --exclude-dev-mods \
-  --disc-hint "your legally owned Tomb Raider: The Last Revelation disc, SLUS-00885, CUE/BIN" \
+  --disc-hint "your legally owned Tomb Raider: The Last Revelation disc, SLUS-00885 (USA) or SLES-02239 (France), CUE/BIN" \
   "${args[@]}"
 # The framework base tracks a stale staged overlay toolchain under
 # psxrecomp/overlay_toolchain/, with an MSYS2-built psxrecomp-game.exe and
@@ -77,6 +79,8 @@ TOMBRAIDER4_RELEASE_VERSION="$(cat VERSION)" psxrecomp/tools/package_setup_host.
 # the kit uses them: rebuild stages the overlay toolchain beside the product
 # from psxrecomp/recompiler/build. Drop them from every kit.
 ZIP="dist/TombRaider4Recomp-$(cat VERSION)-${ARTIFACT}.zip"
+f="build-ci/${FRANCE}"; [[ -f "${f}.exe" ]] && f="${f}.exe"
+zip -q -j "${ZIP}" "${f}"
 STRAY=(psxrecomp/overlay_toolchain/psxrecomp-game.exe psxrecomp/overlay_toolchain/psxrecomp-bios.exe)
 present=()
 for f in "${STRAY[@]}"; do

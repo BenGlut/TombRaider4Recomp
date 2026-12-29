@@ -17,18 +17,19 @@
 #include <unistd.h>
 #endif
 
+/* One program per disc; its line in CMakeLists.txt gives these names. */
 static const PsxrecompCodegenHostConfig kCodegenConfig = {
-    .display_name = "Tomb Raider: The Last Revelation",
+    .display_name = TR4_TITLE,
     .project_root_env = "TOMB_RAIDER_THE_LAST_REVELATION_PROJECT_ROOT",
     .build_dir_env = "TOMB_RAIDER_THE_LAST_REVELATION_BUILD_DIR",
     .force_setup_env = "TOMB_RAIDER_THE_LAST_REVELATION_FORCE_SETUP",
     .psxrecomp_cli_relpath = "psxrecomp/psxrecomp_cli.py",
-    .seed_cfg_relpath = "game.toml",
-    .game_toml_relpath = "game.toml",
-    .gen_marker_relpath = "generated/SLUS_008.85_dispatch.c",
+    .seed_cfg_relpath = TR4_CONFIG,
+    .game_toml_relpath = TR4_CONFIG,
+    .gen_marker_relpath = TR4_MARKER,
     .build_dir_name = "build-release",
-    .cmake_target = "psx-runtime",
-    .exe_basename = "Tomb_Raider_The_Last_Revelation",
+    .cmake_target = TR4_TARGET,
+    .exe_basename = TR4_EXE,
     .prepare_note =
         "Uses your legal disc with the local psxrecomp SDK to generate "
         "BIOS + game C, then cmake --build. The product lives under "

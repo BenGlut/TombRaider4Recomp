@@ -83,7 +83,7 @@ jobs:
           set -euo pipefail
           Z="$(ls dist/*.zip)"
           unzip -Z1 "${Z}" > kit-files.txt
-          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Tomb Raider - The Last Revelation \(USA\).*\.(bin|cue)$|(^|/)(FMV1\.FMV|FMV11\.FMV|FMV2\.FMV|FMV3\.FMV|FMV4\.FMV|FMV5\.FMV|FMV7\.FMV|FMV8\.FMV|FMV9\.FMV|GAMEWAD\.OBJ|SLUS_008\.85|XA13\.XA|XA14\.XA)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
+          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Tomb Raider - (The Last Revelation \(USA\)|La Revelation Finale).*\.(bin|cue)$|^generated-france/|^disc-france/|(^|/)(FMV1\.FMV|FMV11\.FMV|FMV2\.FMV|FMV3\.FMV|FMV4\.FMV|FMV5\.FMV|FMV7\.FMV|FMV8\.FMV|FMV9\.FMV|GAMEWAD\.OBJ|SLUS_008\.85|SLES_022\.39|XA13\.XA|XA14\.XA)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
             echo "::error::kit contains disc-derived or per-user files"
             exit 1
           fi
@@ -178,7 +178,7 @@ jobs:
           set -euo pipefail
           Z="$(ls dist/*.zip)"
           python -c "import sys, zipfile; print(chr(10).join(zipfile.ZipFile(sys.argv[1]).namelist()))" "${Z}" | tr -d '\r' > kit-files.txt
-          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Tomb Raider - The Last Revelation \(USA\).*\.(bin|cue)$|(^|/)(FMV1\.FMV|FMV11\.FMV|FMV2\.FMV|FMV3\.FMV|FMV4\.FMV|FMV5\.FMV|FMV7\.FMV|FMV8\.FMV|FMV9\.FMV|GAMEWAD\.OBJ|SLUS_008\.85|XA13\.XA|XA14\.XA)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
+          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Tomb Raider - (The Last Revelation \(USA\)|La Revelation Finale).*\.(bin|cue)$|^generated-france/|^disc-france/|(^|/)(FMV1\.FMV|FMV11\.FMV|FMV2\.FMV|FMV3\.FMV|FMV4\.FMV|FMV5\.FMV|FMV7\.FMV|FMV8\.FMV|FMV9\.FMV|GAMEWAD\.OBJ|SLUS_008\.85|SLES_022\.39|XA13\.XA|XA14\.XA)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
             echo "::error::kit contains disc-derived or per-user files"
             exit 1
           fi
@@ -252,7 +252,7 @@ jobs:
           set -euo pipefail
           Z="$(ls dist/*.zip)"
           unzip -Z1 "${Z}" > kit-files.txt
-          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Tomb Raider - The Last Revelation \(USA\).*\.(bin|cue)$|(^|/)(FMV1\.FMV|FMV11\.FMV|FMV2\.FMV|FMV3\.FMV|FMV4\.FMV|FMV5\.FMV|FMV7\.FMV|FMV8\.FMV|FMV9\.FMV|GAMEWAD\.OBJ|SLUS_008\.85|XA13\.XA|XA14\.XA)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
+          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Tomb Raider - (The Last Revelation \(USA\)|La Revelation Finale).*\.(bin|cue)$|^generated-france/|^disc-france/|(^|/)(FMV1\.FMV|FMV11\.FMV|FMV2\.FMV|FMV3\.FMV|FMV4\.FMV|FMV5\.FMV|FMV7\.FMV|FMV8\.FMV|FMV9\.FMV|GAMEWAD\.OBJ|SLUS_008\.85|SLES_022\.39|XA13\.XA|XA14\.XA)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
             echo "::error::kit contains disc-derived or per-user files"
             exit 1
           fi

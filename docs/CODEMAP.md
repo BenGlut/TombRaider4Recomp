@@ -8,6 +8,7 @@ Version 0.2.1. psxrecomp c0a9650db6; recomp-ui c40e9d59d1
 | serial | disc | DISC | configuration | load | entry | code size | known functions | generated in | md5 of track 1 |
 |---|---|---|---|---|---|---|---|---|---|
 | SLUS-00885 | Tomb Raider - The Last Revelation (USA).bin | 1 | `game.toml` | 0x00010000 | 0x0006F328 | 0x00099000 | ? (`seeds/ghidra_funcs.txt`) | generated | 674fdd6bb93b |
+| SLES-02239 | Tomb Raider - La Revelation Finale (France).bin | 2 | `Tomb_Raider_The_Last_Revelation_France.game.toml` | 0x00010000 | 0x0006FC94 | 0x00098000 | ? (`seeds/ghidra_funcs_france.txt`) | generated-france | 955adc9d47b8 |
 - `disc_probe.json`: what the probe read on the disc (files, tracks, digests)
 
 ## (root)
@@ -15,6 +16,7 @@ Version 0.2.1. psxrecomp c0a9650db6; recomp-ui c40e9d59d1
 - `CHANGELOG.md`: Changelog
 - `NOTES.md`: Tomb Raider: The Last Revelation (USA (NTSC)): notes
 - `README.md`: Contents
+- `Tomb_Raider_The_Last_Revelation_France.game.toml`: The French disc's program (SLES-02239), a second program of the same project (CMakeLists.txt).
 - `codegen_setup.c`: Title config for psxrecomp/host/psxrecomp_codegen_host.
 - `codegen_setup.h`
 - `codegen_setup_outdated.c`: An update unpacked over an older folder must rebuild: copy the four parts below into your codegen_setup.c (nothing names a game; the names come from ...

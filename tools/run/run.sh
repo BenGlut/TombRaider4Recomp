@@ -10,10 +10,10 @@ export PSX_VSYNC=0 PSX_X_INPUT_INJECT_FULL=1 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRI
 [ -n "${IR:-}" ] || export PSX_SUPERSAMPLE=1.0      # IR=4x: draw at four times the console's resolution (pictures, film)
 listening() { lsof -nP -iTCP:4479 -sTCP:LISTEN >/dev/null 2>&1; }
 listening && { echo "port 4479 is in use"; exit 1; }
-CUE="$(ls ISO/*.cue | head -1)"; G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; }' EXIT
+G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; }' EXIT
 start() {                                   # 0 = the game runs and its debug server listens
   echo "window: $1"
-  ( cd "$DIR" && exec ./Tomb_Raider_The_Last_Revelation --no-launcher "$1" --game game.toml --disc "$W/$CUE" --memcard-dir "$W/saves-test" --debug-port 4479 ) > logs/game.log 2>&1 &
+  ( cd "$DIR" && exec ./$EXE --no-launcher "$1" --game $CONFIG --disc "$W/$CUE" --memcard-dir "$W/saves-test" --debug-port 4479 ) > logs/game.log 2>&1 &
   G=$!
   for _ in $(seq 120); do listening && return 0; kill -0 $G 2>/dev/null || return 1; sleep 0.5; done
   return 1

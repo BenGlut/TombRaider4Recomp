@@ -1,0 +1,59 @@
+# The French disc's program (SLES-02239), a second program of the same project (CMakeLists.txt). Made by psxrecomp's probe_disc.py.
+
+[game]
+name = "Tomb Raider: The Last Revelation"
+id = "SLES-02239"
+players = 1
+exe = "disc-france/SLES_022.39"
+disc = "disc-france/game.cue"
+discs = ["disc/game.cue", "disc-france/game.cue"]
+disc_serials = ["SLUS-00885", "SLES-02239"]
+program_discs = [2]
+load_address = "0x00010000"
+entry_pc = "0x0006FC94"
+text_size = "0x00098000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc-france"
+bin_name = "Tomb Raider - La Revelation Finale (France).bin"
+cue_name = "Tomb Raider - La Revelation Finale (France).cue"
+boot_exe = "SLES_022.39"
+known_boot_sha256 = ["75fd734d48899d3f2085b2a3c6f63c8cc230dec2c3cda613bbd270531f9674d2"]
+known_sizes = [739616976]
+known_md5 = [
+  "955adc9d47b80c89832022e93051328f",
+]
+known_sha1 = [
+  "f6cc889200899dae6fe3168e90649454ebffd2dd",
+]
+known_crc32 = [
+  "4bc259f7",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs_france.txt"
+out_dir = "generated-france"
+strict = true
+
+[runtime]
+window_title = "Tomb Raider: La Revelation Finale Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+# as game.toml: the console's 4x4 pattern hides the textures at 4x (rule C92)
+dithering = "off"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "a04a2eef2ed8a6be8bf5d967d2fb1d6a9255043c571c4c0251b5bc4d58aafe8e"

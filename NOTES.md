@@ -163,3 +163,14 @@ expected), a 0.2.1 state saved with HD keeps 89,027 of 99,231 textured draws in 
   reload between two pictures cannot be excluded. Little sound is the level (the track is cut after the guide's words, see above).
 - From 0.3.0 `tools/run/soak.py` reads life and position after every move, loads its own save state when she is dead or stays in
   one place, and prints `played X of Y minutes, N deaths, sound heard Z s`.
+
+## The French disc (SLES-02239; 2026-12-29, SKYNET, `DISC=france tools/run/…`)
+
+- A second program of the project: `Tomb_Raider_The_Last_Revelation_France`, config of the same name, C in `generated-france/`
+  (1,082 probe seeds). The kit holds both programs; the player opens the one of their disc.
+- Built and started: films, title menu, the opening scene, Angkor Wat and its pause menu in French; 49.75 Hz (PAL), unknown
+  dispatches 0.
+- The American config is unchanged on purpose: listing the set there would give its save states new names (`_disc1`) and hide the
+  ones of 0.2.1. So a player who owns both discs uses one folder for each (to say in the README).
+- Still to do: the save and load on the card, HD textures (the package targets SLUS-00885 only), a kit trial, speed and sound.
+- The European disc (SLES-02238) has the same boot program as the French one under another name (`SLES_022.38`): not offered yet.

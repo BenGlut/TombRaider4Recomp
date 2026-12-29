@@ -7,3 +7,6 @@ for p in python3 python3.14 python3.13 python3.12 python3.11; do p="$(command -v
 [ -n "$PY" ] || { echo "Python 3.11 or newer is missing"; exit 1; }
 ln -s "$PY" work/bin/python3; export PATH="$W/work/bin:$PATH" Python3_ROOT_DIR="$("$PY" -c 'import sys; print(sys.base_prefix)')"
 export CMAKE_BUILD_PARALLEL_LEVEL="${CMAKE_BUILD_PARALLEL_LEVEL:-4}"
+# DISC=france in front of a script: the French disc's program (SLES-02239) instead of the American one.
+EXE=Tomb_Raider_The_Last_Revelation; CONFIG=game.toml; TARGET=psx-runtime; CUE="$(ls ISO/*.cue 2>/dev/null | head -1)"
+[ "${DISC:-}" = france ] && { EXE=${EXE}_France; CONFIG=$EXE.game.toml; TARGET=psx-runtime-france; CUE="$(ls ISO/France/*.cue)"; }

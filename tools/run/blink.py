@@ -6,6 +6,9 @@ Start it through tools/run/kit.sh blink <set up kit folder with HD on and a save
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from steps import *
+# the game is stopped between two steps: a picture is written only at the next step, so shot() and the fail() of steps.py cannot be used
+def fail(why): sys.exit(f'FAILED: {why}')
+def snap(name): picture(f'{OUT}/{name}.png'); step(2)
 def step(n):
     while n > 0:
         k = min(n, 250); r = call('step', frames=k, wait=True); n -= k
@@ -30,6 +33,6 @@ step(3600 - frame()); tap('DOWN', 90); tap('CROSS', 300)
 for _ in range(3): tap('CROSS', 420)
 step(1380)
 if u8(0x800A8D04) != 1: fail('the card did not load Angkor Wat')
-shot('blink-start'); worst = max(look('still', ''), look('turning', 'LEFT', 150), look('walking', 'UP+R1')); shot('blink-end')
+snap('blink-start'); worst = max(look('still', ''), look('turning', 'LEFT', 150), look('walking', 'UP+R1')); snap('blink-end')
 if worst > 0.02: fail(f'{100 * worst:.1f} % of the frames lose HD')
 print('ROUTE OK')

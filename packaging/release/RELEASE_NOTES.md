@@ -14,7 +14,9 @@ its sound, and a saved game was loaded again after a restart. Its end was reache
 level loaded and started. On the French disc a script played to the start of Angkor Wat, saved and loaded; speed was not measured
 there. The later levels and the other European discs are not tested.
 
-**Speed and sound of this version:** TO CHECK
+**Speed and sound of this version** (American disc, HD on, on a Mac mini, sound read by a stand-in device): full speed for twenty
+minutes. No sound gap was counted, but the stand-in device read only 93 to 94 % of the time, below the 95 % the test asks for: **gaps
+are not proved absent**. Not measured with a real sound device, nor on the French disc.
 
 1. Open Tomb_Raider_The_Last_Revelation for the American disc, or Tomb_Raider_The_Last_Revelation_France for the French one (with
    .exe at the end on Windows). Use one folder for each disc.

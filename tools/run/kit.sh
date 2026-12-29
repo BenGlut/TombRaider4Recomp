@@ -72,7 +72,8 @@ hd)
   route hd tools/run/hd.py; stop ;;
 blink)
   K="$(cd "$2" && pwd)" && own_port || exit 1
-  KIT_ENV=PSX_X_DEBUG_PAUSE=1 open_kit blink 600 "$(play blink)"
+  S="wait:120;shot:$L/blink-1.png;click:969,820;wait:600;shot:$L/blink-2.png"; for i in $(seq 30); do S="$S;wait:600;click:969,820"; done   # PLAY again while the launcher still prepares
+  KIT_ENV=PSX_X_DEBUG_PAUSE=1 open_kit blink 600 "$S;wait:54000"
   route blink tools/run/blink.py; stop ;;
 soak)
   K="$(cd "$2" && pwd)" && own_port || exit 1

@@ -192,3 +192,17 @@ expected), a 0.2.1 state saved with HD keeps 89,027 of 99,231 textured draws in 
   the updated folder and a new folder hold the same code (same text size, symbols and codegen hash).
 - The GitHub kits (macOS, Windows, Linux) of 1501984 build (run 52588445283). Only the macOS one was started.
 - The end of the first level was not walked: moved to 0.4.0.
+
+## 0.3.0: speed and sound (2026-12-29, SKYNET, HD on, updated kit folder, `tools/run/kit.sh soak`, alone, shown window)
+
+| Run | Slowest half minute | Real play | Sound heard | Sound gaps | Sound read by the stand-in device |
+|---|---|---|---|---|---|
+| 20 min | 59.80 VBlanks a second | 19.5 of 20 min, 0 deaths, 0 state loads | 57 s | 0 | 0.932 |
+| 5 min | 59.77 | 4.5 of 5 min, 0 deaths, 0 state loads | 23 s | 0 | 0.940 |
+
+- Both runs end FAILED for the last column: the soak wants 0.95, and below it the gap count proves little. **Known: sound gaps are
+  not proved absent.** 0.2.1 read the same (0.933 alone). No other 20 minutes run.
+- Blinking (`tools/run/kit.sh blink`, engine `c0a9650d`, HD on): HD share of textured draws read every game frame, 300 frames still,
+  150 turning, 300 walking: middle 89.8, 89.0 and 84.8 %, lowest 89.2, 84.0 and 78.1 %, no frame 15 points under the middle. No
+  picture blinks. The launcher was once still preparing at the first PLAY click: the script clicks again.
+

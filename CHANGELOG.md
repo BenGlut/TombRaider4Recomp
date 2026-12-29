@@ -2,6 +2,15 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.2.0 (2026-12-29)
+
+HD textures, made on your computer from your own disc.
+
+- A new switch in the launcher, "HD Textures (from your disc)": the textures of the whole disc are made 4 times larger in two passes
+  (a clean-up, then an AI), once, then used. About 1.2 GB; about two and a half minutes on an Apple M6. OpenGL only. Off by default.
+- The legal screens at the start and the films keep their original pictures.
+- A new version unzipped over an older folder now asks for "Generate & rebuild" (before, the old game started and nothing said so).
+
 ## 0.1.1 (2026-12-29)
 
 Correction for Linux. Nothing changes in the game, and your saves stay.

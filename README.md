@@ -75,7 +75,7 @@
 | <img src="docs/readme/start.svg" width="24" height="24" alt=""> | **Sound** | The sounds and the music of the disc, no gap. After the guide's first words the level goes quiet: the game's own code ends the track there (read in the code; not compared with a console). |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A game saved in Angkor Wat, then loaded after a restart |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Discs** | The American disc only. The European and French discs are planned |
-| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **HD textures** | Planned for version 0.2.0 |
+| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **HD textures** | Optional, made on your computer from your own disc: turn on **HD Textures (from your disc)** in the launcher. About 1.2 GB, about two and a half minutes on an Apple M6 |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller is not

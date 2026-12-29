@@ -113,6 +113,22 @@ see-through. Fixed in 0.2.1 by the common tool's line (pack `VERSION` 2 and `kTo
 `tools/run/hdtake.py halo <folder>` takes the picture to compare, `draws <folder>` dumps the frame's GPU commands.
 Engine repairs cca5b80d and 12ef1633 and dithering off were tried: no change.
 
+## 0.2.1: speed and sound (2026-12-29, SKYNET, HD on, `tools/run/kit.sh soak`)
+
+| Run | Slowest half minute | Sound gaps | Sound read by the stand-in device |
+|---|---|---|---|
+| 5 min, update proof | 59.82 VBlanks a second | 0 | 0.969 |
+| 20 min, beside other jobs | 56.63 | 11 | 0.961 |
+| 20 min alone, hidden window | 59.80 | 0 | 0.933 |
+| 20 min alone, shown window | 59.81 | 0 | 0.933 |
+| 4 min alone, public 0.2.0 | 59.80 | 0 | 0.946 |
+| 4 min alone, 0.2.1, right after | 59.80 | 0 | 0.930 |
+
+- The soak script asks 0.95 of the read share: below it, its gap count alone proves little. On a Mac mini with nothing beside, the
+  stand-in device (SDL dummy) reads less: a quiet Mac rounds its sleeps up.
+- 0.2.0 and 0.2.1 are within 0.02. In the last 90 s of both 4-minute runs the device dropped as much (about 88,000 samples each half
+  minute); 0.2.0 was read faster only in its first 90 s. It is the bench, not the version. The threshold stays.
+
 ## Dithering (rule C92)
 
 0.2.1 keeps the engine's default, `[video] dithering` "on": it is a correction, and "off" did not change the black dots. The three

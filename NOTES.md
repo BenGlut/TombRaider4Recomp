@@ -129,6 +129,19 @@ Engine repairs cca5b80d and 12ef1633 and dithering off were tried: no change.
 - 0.2.0 and 0.2.1 are within 0.02. In the last 90 s of both 4-minute runs the device dropped as much (about 88,000 samples each half
   minute); 0.2.0 was read faster only in its first 90 s. It is the bench, not the version. The threshold stays.
 
+Update proof over the public 0.2.0 by the player's path (`tools/run/update.sh`): passed. The pack was made again (version 2): 43,318
+pictures with the same names, 1,310 changed. Memory card and volume kept, the 0.2.0 save state loads (with the disc's textures, as
+expected), a 0.2.1 state saved with HD keeps 89,027 of 99,231 textured draws in HD after a new start.
+
+## 0.3.0: what stays original at the start of the film (2026-12-29, SKYNET, `tools/run/walls.sh`, engine `315e3cd6`)
+
+- Probe taken from Tomb Raider 5 (`tools/assets/unnamed.py`, the walls mode of `tools/run/hdtake.py`).
+- Pictures 0 to 119: 10,381 of about 95,000 textured draws stay without an HD picture. With a temporary report in the engine (not
+  committed): 10,375 of them read ONE dot of a texture (flat colour), so there is nothing to enlarge; 6 others.
+- No assembled pictures: 0 a second (2 in the whole run), so the engine's limit of 256 does not matter here.
+- The wall near the camera is replaced, the relief too: its picture in the pack has both passes, and this run's picture 60 is the
+  film's, dot for dot. The relief is a soft picture stretched large, so it gains less than the bricks.
+
 ## Dithering (rule C92)
 
 0.2.1 keeps the engine's default, `[video] dithering` "on": it is a correction, and "off" did not change the black dots. The three

@@ -95,5 +95,12 @@ elif MODE == 'stills':
     step(4200); tap('SELECT', 150); tap('LEFT', 120); still('inventory'); no_unknown()
 elif MODE == 'halo':                                           # the guide's close-up with the lens flare, to compare engine repairs
     start(); step(150); tap('CROSS', 30); step(1798); step(2); hires(f'{OUT}/halo.png'); smaller(f'{OUT}/halo.png'); no_unknown()
+elif MODE == 'draws':                        # the same moment on build-measure: the frame's GPU commands and the video memory
+    import json
+    start(); step(150); tap('CROSS', 30); step(1798); step(2); f = frame()
+    got = dict(frame=f, dumps={str(k): call('gpu_frame_dump', frame=k, count=65536) for k in (f - 2, f - 1, f)}, vram=[])
+    for y in range(0, 512, 128):
+        for x in range(0, 1024, 128): got['vram'].append([x, y, call('vram_peek', x=x, y=y, w=128, h=128)['hex']])
+    json.dump(got, open(f'{OUT}/draws.json', 'w')); picture(f'{OUT}/draws.png'); step(4)
 else: sys.exit(__doc__)
 print('ROUTE OK')

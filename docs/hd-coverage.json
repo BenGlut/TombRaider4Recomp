@@ -1,0 +1,61 @@
+{
+ "version": "0.2.0",
+ "counter": "applied_draws",
+ "where": "build of this project (not yet a kit), Mac mini (M6), OpenGL 4x, hidden window, one session from power on with the whole disc's pack (43,318 names, 1,193 MB): title, New Game, Angkor Wat, a walk and the guide's scene, inventory, pause; 59.9 VBlanks/s in the level (tools/run/hd.sh, IR=4x)",
+ "scenes": {
+  "title menu": [
+   786916,
+   797069
+  ],
+  "New Game, loading and the first scene of Angkor Wat": [
+   6845836,
+   7373134
+  ],
+  "Angkor Wat, standing at the start": [
+   729437,
+   783523
+  ],
+  "Angkor Wat, walking and the guide's scene": [
+   3121273,
+   3489554
+  ],
+  "before the inventory": [
+   446657,
+   497785
+  ],
+  "inventory": [
+   183907,
+   183907
+  ],
+  "after the inventory, the same view": [
+   446676,
+   497803
+  ],
+  "pause screen": [
+   27180,
+   46508
+  ],
+  "after the pause, the same view": [
+   443974,
+   497782
+  ]
+ },
+ "files": {
+  "looked_at": 32,
+  "with_pictures": 14,
+  "read_by_the_tool": 1
+ },
+ "left_out": [
+  "The 13 films (FMV0..FMV12) are video, not textures.",
+  "The six legal screens at the start (GAMEWAD entries 41..46) are written straight to the screen: no textured draw is made, so the start has nothing to count.",
+  "Polygons of one flat colour (one texel) have nothing to enlarge: in Angkor Wat 337 of the 340 polygons found in no picture of the pack are of that kind. They are most of the 7 to 11 % of draws left in play.",
+  "Lara's shadow is flat black, not a picture.",
+  "Pause screen (58.4 %, 77 draws a frame against about 830 in play): the darkened still of the room behind the menu is taken to be made by the game from its own screen at run time; not checked draw by draw."
+ ],
+ "passes": {
+  "both": 43318,
+  "first_only": 0,
+  "original": 6,
+  "why": "The six legal screens stay as on the disc: sent straight to the screen."
+ }
+}

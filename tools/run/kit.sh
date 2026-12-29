@@ -2,6 +2,8 @@
 # kit.sh first <kit.zip> <new folder>     the macOS kit as a new player gets it, by clicks in its windows: unzip, open, "Generate & rebuild",
 #                                         "Confirm BIOS and Disc", PLAY; Angkor Wat, save, quit, open again, PLAY, load (tools/run/angkor.py).
 # kit.sh soak <set up kit folder> [30]    the 30 minutes of a release on that kit: tools/run/soak.py.
+# kit.sh hd <set up kit folder>           HD Textures on, PLAY (the launcher makes the pack), the scenes of tools/run/hd.py counted at the
+#                                         player's resolution. The AI program already on this machine is put where the tool keeps it.
 # Taken from Broken Sword's and Spyro's tools/run/kit.sh (correct a fault there too). The disc is given with --disc at the first opening: the system's
 # file window cannot be scripted. Window hidden (SHOW=1: shown). Pictures in logs/kit, which is never emptied by hand: give a new folder each time.
 # Heavy: through the queue (shared/pool.py).
@@ -55,6 +57,17 @@ first)
   open_kit again 120 "$(play again)"                            # no --disc: the choice must have been kept
   route load tools/run/angkor.py load; stop
   echo "KIT FIRST DONE: look at the pictures of $L" ;;
+hd)
+  K="$(cd "$2" && pwd)" && own_port || exit 1
+  M="$K/build-release/mods"; P="$M/texture-packs/SLUS-00885-dualpass"; A="$HOME/RecompWorker/_shared/realesrgan-ncnn-vulkan-20220424"
+  [ -d "$M" ] || { echo "FAILED: no $M"; exit 1; }
+  [ -d "$A" ] && { mkdir -p "$P/tools"; cp -R "$A" "$P/tools/"; }
+  printf 'format_version = 2\n\n[[package]]\nid = "tr4.hd-textures"\nversion = "1.0.0"\n\n[[feature]]\npackage_id = "tr4.hd-textures"\nid = "hd-textures"\nenabled = true\n' > "$M/state.toml"
+  # the launcher makes the pack before the game starts, in a window that takes the clicks: PLAY is clicked until the game runs
+  S="wait:120;shot:$L/hd-1.png;click:969,820;wait:600;shot:$L/hd-2.png"; for i in $(seq 90); do S="$S;wait:600;click:969,820"; done
+  T0=$(date +%s); open_kit hd 1800 "$S;wait:54000"; echo "pack and start: $(( $(date +%s) - T0 )) s"
+  cat "$P/status.txt"; echo "$(du -sm "$P/replacements" | cut -f1) MB, $(ls "$P/replacements" | wc -l | tr -d ' ') pictures"
+  route hd tools/run/hd.py; stop ;;
 soak)
   K="$(cd "$2" && pwd)" && own_port || exit 1
   open_kit soak 120 "$(play soak)"

@@ -87,3 +87,13 @@ page).
   track changed and calls S_CDStop (0x80065748), which cuts it. `tools/run/cdtrace.py`, `tools/run/cdwho.py`. Not compared with a console.
 - Decided the same day: no patch, the port keeps what the game does. A stop-skipping mod was written, measured (8.1 to 9.8 s of CD sound
   in each 10 s after the guide's words) and removed; it is in the history of the work branch.
+
+## HD textures (0.2.0, 2026-12-29)
+
+- Reader `tools/assets/tr4_textures.py`, pack `tools/assets/tr4_hdpack.py` (both passes of DualPass HD), check in the game `tools/run/hd.sh`
+  (`IR=4x` for the player's resolution; without it the script draws at the console's).
+- 37 level files in GAMEWAD.OBJ (entries 2..40 except 12 and 31); 43,318 picture names on the USA disc, about 1.2 GB.
+- After the pause screen the game sends one page again on its own (64 x 256 words at video memory 832,256): without its own names the view
+  lost 11 points (89.7 to 78.7 %). Both uploads are named.
+- What stays original: the films, the six legal screens (GAMEWAD entries 41..46, written straight to the screen), and polygons of one flat
+  colour (one texel: nothing to enlarge). In Angkor Wat, 337 of the 340 polygons found in no picture of the pack are of that kind.

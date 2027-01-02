@@ -11,7 +11,9 @@ minutes), then PLAY. Your saves, your settings and your HD pack stay.
 default. OpenGL only. The legal screens at the start and the films keep their original pictures.
 
 This is still an early version. With 0.4.0 the update over 0.3.0 was tried on macOS (saves, settings and HD pack kept) and the
-Windows kit started on a test machine. On the American disc (SLUS-00885) the first level, Angkor Wat, was played by a script on macOS, with
+Windows kit started on a test machine. The
+Linux kit was installed on a fresh Ubuntu 24.04: the game was built, started and ran to its title and its demo (speed and sound not
+measured there). On the American disc (SLUS-00885) the first level, Angkor Wat, was played by a script on macOS, with
 its sound, and a saved game was loaded again after a restart. Its end was reached by a shortcut of the test, not walked, and the second
 level loaded and started. On the French disc a script played to the start of Angkor Wat, saved and loaded; speed was not measured
 there. The later levels and the other European discs are not tested.

@@ -1,7 +1,8 @@
-Tomb Raider: The Last Revelation Recompiled 0.3.0
+Tomb Raider: The Last Revelation Recompiled 0.4.0
 
-**The French disc, and clearer pictures.** La Révélation Finale (SLES-02239) now works, in French, HD textures included. The console's
-pattern of dots (dithering) is off by default: seen larger at a high resolution, it hid the textures. A newer engine.
+**A newer engine and cleaner downloads.** A sound the game repeats is no longer lost when its loop point is set while it plays. On
+Windows the setup builds in longer folder names and names the first error; on Linux a download that fails no longer leaves the game
+running slowly. The downloads no longer hold the memory cards of the engine's own tests. No new HD picture.
 
 **Updating:** unzip over your old folder, open the game and click "Generate & rebuild" (the whole game is compiled again, some
 minutes), then PLAY. Your saves, your settings and your HD pack stay.
@@ -14,9 +15,7 @@ its sound, and a saved game was loaded again after a restart. Its end was reache
 level loaded and started. On the French disc a script played to the start of Angkor Wat, saved and loaded; speed was not measured
 there. The later levels and the other European discs are not tested.
 
-**Speed and sound of this version** (American disc, HD on, on a Mac mini, sound read by a stand-in device): full speed for twenty
-minutes. No sound gap was counted, but the stand-in device read only 93 to 94 % of the time, below the 95 % the test asks for: **gaps
-are not proved absent**. Not measured with a real sound device, nor on the French disc.
+**Speed and sound of this version:** TO CHECK
 
 1. Open Tomb_Raider_The_Last_Revelation for the American disc, or Tomb_Raider_The_Last_Revelation_France for the French one (with
    .exe at the end on Windows). Use one folder for each disc.

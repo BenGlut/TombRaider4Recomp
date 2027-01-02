@@ -2,6 +2,15 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.4.0 (2027-01-02)
+
+A newer engine and cleaner downloads. Your saves stay.
+
+- A newer engine: a sound the game repeats is no longer lost when its loop point is set while it plays; on Windows the setup builds
+  in longer folder names and names the first error; on Linux a download that fails no longer leaves the game running slowly.
+- The downloads no longer hold the memory cards the engine's own tests use.
+- No new HD picture: everything the first two levels draw from the disc was already in the pack, small far copies included.
+
 ## 0.3.0 (2026-12-29)
 
 The French disc, and clearer pictures. Your saves stay.

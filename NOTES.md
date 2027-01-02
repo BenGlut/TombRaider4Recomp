@@ -206,3 +206,14 @@ expected), a 0.2.1 state saved with HD keeps 89,027 of 99,231 textured draws in 
   150 turning, 300 walking: middle 89.8, 89.0 and 84.8 %, lowest 89.2, 84.0 and 78.1 %, no frame 15 points under the middle. No
   picture blinks. The launcher was once still preparing at the first PLAY click: the script clicks again.
 
+## 0.4.0: no half size gap; newer engine (2027-01-02, SKYNET, `tools/run/hd_miss.sh`, engine `c0a9650d`)
+
+- The half size copies that far surfaces read (the Tomb Raider 2 gap) are named by this game's level tables: nothing to add to the pack.
+- Draws with no whole picture in the pack, flat colour (one texel) left out: Angkor Wat standing and walking, 0 of 50,000; The Race for
+  the Iris (reached by the shortcut), 78 of 34,000. The pause screen's 96 are a copy of the screen the game makes itself.
+- Trap: the engine names a palette by its FIRST colours, as many as the picture's range is long (not from the range's start).
+- Update over 0.3.0 (`tools/run/update.sh`): card save, saved state, volume 80 and HD pack kept; updated folder and new folder hold the
+  same code; HD shares the same before and after.
+- Speed and sound (`tools/run/kit.sh soak`, 2 minutes): slowest half minute 59.80 VBlanks/s, 45 % of a core, 916 MB, sound read
+  0.964 of the time, 0 underruns, 1.5 of 2 minutes played. Windows kit start check passed (run 53291831577).
+

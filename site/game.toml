@@ -93,7 +93,7 @@ state = "Not tested yet"
 text = "Only the first level was played."
 
 [[known_issues]]
-text = "Sound gaps are not proved absent: the test counted none, but its stand-in sound device read only 93 to 94 % of the time, below the 95 % wanted."
+text = "Sound was tested for two minutes with a stand-in sound device: no gap counted. A real sound device and longer play were not measured with this version."
 
 [[known_issues]]
 text = "With HD textures, the legal screens at the start and the films keep their original pictures."

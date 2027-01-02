@@ -10,12 +10,14 @@ minutes), then PLAY. Your saves, your settings and your HD pack stay.
 **New here?** HD textures are made on your computer from your own disc: turn on "HD Textures (from your disc)" in the launcher. Off by
 default. OpenGL only. The legal screens at the start and the films keep their original pictures.
 
-This is still an early version. On the American disc (SLUS-00885) the first level, Angkor Wat, was played by a script on macOS, with
+This is still an early version. With 0.4.0 the update over 0.3.0 was tried on macOS (saves, settings and HD pack kept) and the
+Windows kit started on a test machine. On the American disc (SLUS-00885) the first level, Angkor Wat, was played by a script on macOS, with
 its sound, and a saved game was loaded again after a restart. Its end was reached by a shortcut of the test, not walked, and the second
 level loaded and started. On the French disc a script played to the start of Angkor Wat, saved and loaded; speed was not measured
 there. The later levels and the other European discs are not tested.
 
-**Speed and sound of this version:** TO CHECK
+**Speed and sound of this version** (American disc, HD on, on a Mac mini, sound read by a stand-in device): full speed and no sound
+gap over two minutes, the device reading 96 % of the time. Not measured with a real sound device, nor on the French disc.
 
 1. Open Tomb_Raider_The_Last_Revelation for the American disc, or Tomb_Raider_The_Last_Revelation_France for the French one (with
    .exe at the end on Windows). Use one folder for each disc.

@@ -71,8 +71,8 @@
 | | | |
 |---|---|---|
 | <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Levels** | The first level, Angkor Wat, was played by a script for 20 minutes. Its end was reached by a shortcut of the test (the game's "level finished" value, not a walk to the exit), and the second level loaded and started. The later levels are not tested yet |
-| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the American disc, measured during these 20 minutes on a Mac mini. Not measured on the French disc |
-| <img src="docs/readme/start.svg" width="24" height="24" alt=""> | **Sound** | The sounds and the music of the disc. The test counted no gap, but its stand-in sound device read only 93 to 94 % of the time, so gaps are not proved absent. After the guide's first words the level goes quiet: the game's own code ends the track there (read in the code; not compared with a console). |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the American disc on a Mac mini, measured over 20 minutes with 0.3.0 and 2 minutes with 0.4.0. Not measured on the French disc |
+| <img src="docs/readme/start.svg" width="24" height="24" alt=""> | **Sound** | The sounds and the music of the disc. A two minute test of 0.4.0 with a stand-in sound device counted no gap; a real device and a longer run were not measured with it. After the guide's first words the level goes quiet: the game's own code ends the track there (read in the code; not compared with a console). |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A game saved in Angkor Wat, then loaded after a restart |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Discs** | The American disc (SLUS-00885) and the French one (SLES-02239). The other European discs are planned |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **HD textures** | Optional, made on your computer from your own disc: turn on **HD Textures (from your disc)** in the launcher. About 1.2 GB, about three minutes on an Apple M6 |

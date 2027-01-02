@@ -2,7 +2,7 @@
 
 Written by a script before each commit (format 2); do not edit. A better line here = a better first sentence in the file.
 
-Version 0.3.0. psxrecomp c0a9650db6; recomp-ui c40e9d59d1
+Version 0.3.0. psxrecomp 1acccd5cf4; recomp-ui c40e9d59d1
 
 ## Editions of the disc: one program each
 | serial | disc | DISC | configuration | load | entry | code size | known functions | generated in | md5 of track 1 |
@@ -55,6 +55,7 @@ Version 0.3.0. psxrecomp c0a9650db6; recomp-ui c40e9d59d1
 - `checks.py`: [folder]: quick checks of a game repository, without a build and without game data.
 - `heavy_lock.sh`: shared from the notes folder (shared/heavy_lock.sh), v7: a queue inside the same queue does not block, a priority is a head start, three hours for 1, ...
 - `make_icon.py`: our own icon (assets/psxrecomp.png and .ico, the names the kit expects) and logo (docs/logo.svg): an ankh.
+- `strip_setup_test_data.py`: Remove memory-card and save-state data from player setup kits.
 
 ## tools/assets
 - `dualpass.py` [source --out --ai --gpu --ai-cache --directml --launcher --jobs]: "DualPass HD", one tool for every game.
@@ -79,6 +80,8 @@ Version 0.3.0. psxrecomp c0a9650db6; recomp-ui c40e9d59d1
 - `generate.sh`: the game's C from the owner's disc (ISO/).
 - `hd.py`: New Game to Angkor Wat with the HD mod on; at the title, in the level and after a short walk: a picture and the engine's counters of the draws ...
 - `hd.sh`: [level file numbers]: makes the HD pack (those level files only, or the whole disc without one), turns the mod on, plays to Angkor Wat with hd.py.
+- `hd_miss.py`: which textured primitives of Angkor Wat find no picture of the pack.
+- `hd_miss.sh`: which textured draws of Angkor Wat find no HD picture (hd_miss.py, the measure build, internal resolution 1x is enough).
 - `hdtake.py`: the HD film of the page, the same moment with and without the pack, and four stills.
 - `kit.sh`: first <kit.zip> <new folder> the macOS kit as a new player gets it, by clicks in its windows: unzip, open, "Generate & rebuild", "Confirm BIOS and ...
 - `level.py`: from the start of the program to Angkor Wat with Lara free to move (New Game, the opening scene runs by itself).
@@ -137,6 +140,8 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
 - `tools/run/end.py`
   - 3: finished" variable, USA disc: 0x800A8D7C = the number of the next level): a shortcut of the test, the level is not walked. The game then does the
   - 8: LEVEL, DONE = 0x800A8D04, 0x800A8D7C
+- `tools/run/hd_miss.py`
+  - 85: call('write_ram', addr=hex(0x800A8D7C), val=hex(2)); frames(900); call('turbo', enabled=1); frames(3600); call('turbo', enabled=0)
 - `tools/run/soak.py`
   - 11: LARA = 0x801BB894 # her item in Angkor Wat, USA disc: object number at +0x0C, life at +0x22, x y z at +0x40
 - `tools/run/update.py`

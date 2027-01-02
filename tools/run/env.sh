@@ -10,3 +10,4 @@ export CMAKE_BUILD_PARALLEL_LEVEL="${CMAKE_BUILD_PARALLEL_LEVEL:-4}"
 # DISC=france in front of a script: the French disc's program (SLES-02239) instead of the American one.
 EXE=Tomb_Raider_The_Last_Revelation; CONFIG=game.toml; TARGET=psx-runtime; CUE="$(ls ISO/*.cue 2>/dev/null | head -1)"
 [ "${DISC:-}" = france ] && { EXE=${EXE}_France; CONFIG=$EXE.game.toml; TARGET=psx-runtime-france; CUE="$(ls ISO/France/*.cue)"; }
+: # a sourced file that ends on a false test stops a script that has set -e
